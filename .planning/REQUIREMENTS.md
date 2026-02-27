@@ -7,9 +7,9 @@
 
 ### Autentisering
 
-- [ ] **AUTH-01**: Anvandare kan logga in med email och losenord
-- [ ] **AUTH-02**: Anvandarsession kvarstar vid sidladdning
-- [ ] **AUTH-03**: Anvandare kan logga ut
+- [x] **AUTH-01**: Anvandare kan logga in med email och losenord
+- [x] **AUTH-02**: Anvandarsession kvarstar vid sidladdning
+- [x] **AUTH-03**: Anvandare kan logga ut
 
 ### Rollbaserad atkomst
 
@@ -119,12 +119,12 @@ Which phases cover which requirements. Updated during roadmap creation.
 
 | Requirement | Phase | Status |
 |-------------|-------|--------|
-| AUTH-01 | Phase 1 | Pending |
-| AUTH-02 | Phase 1 | Pending |
-| AUTH-03 | Phase 1 | Pending |
-| ROLE-01 | Phase 1 | Pending |
-| ROLE-02 | Phase 1 | Pending |
-| ROLE-03 | Phase 1 | Pending |
+| AUTH-01 | Phase 1 | Complete (01-02) |
+| AUTH-02 | Phase 1 | Complete (01-01) |
+| AUTH-03 | Phase 1 | Complete (01-02) |
+| ROLE-01 | Phase 1 | Complete (01-01) |
+| ROLE-02 | Phase 1 | Complete (01-01) |
+| ROLE-03 | Phase 1 | Complete (01-01) |
 | PROD-01 | Phase 2 | Pending |
 | PROD-02 | Phase 2 | Pending |
 | PROD-03 | Phase 2 | Pending |
@@ -165,4 +165,4 @@ Which phases cover which requirements. Updated during roadmap creation.
 
 ---
 *Requirements defined: 2026-02-27*
-*Last updated: 2026-02-27 after roadmap creation*
+*Last updated: 2026-02-27 after 01-02 execution*

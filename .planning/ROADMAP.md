@@ -34,8 +34,8 @@ Decimal phases appear between their surrounding integers in numeric order.
 **Plans**: 4 plans
 
 Plans:
-- [ ] 01-01-PLAN.md — Project scaffolding, database schema, RLS policies, Supabase utilities
-- [ ] 01-02-PLAN.md — Authentication flow (login page, server actions, session persistence)
+- [x] 01-01-PLAN.md — Project scaffolding, database schema, RLS policies, Supabase utilities
+- [x] 01-02-PLAN.md — Authentication flow (login page, server actions, session persistence)
 - [ ] 01-03-PLAN.md — App shell with responsive sidebar, theme toggle, role-based navigation
 - [ ] 01-04-PLAN.md — Admin user management, login audit, end-to-end role verification
 
@@ -123,7 +123,7 @@ Phases execute in numeric order: 1 -> 2 -> 3 -> 4 -> 5 -> 6
 
 | Phase | Plans Complete | Status | Completed |
 |-------|----------------|--------|-----------|
-| 1. Foundation | 0/4 | Planned | - |
+| 1. Foundation | 2/4 | In Progress | - |
 | 2. Product & Installer Management | 0/? | Not started | - |
 | 3. Calculator Engine | 0/? | Not started | - |
 | 4. Green Tech Deduction | 0/? | Not started | - |
