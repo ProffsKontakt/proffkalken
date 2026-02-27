@@ -1,6 +1,13 @@
 import { redirect } from "next/navigation";
 import { createClient } from "@/lib/supabase/server";
 import { getUserRole } from "@/lib/types/roles";
+import {
+  Card,
+  CardContent,
+  CardDescription,
+  CardHeader,
+  CardTitle,
+} from "@/components/ui/card";
 
 export default async function DashboardPage() {
   const supabase = await createClient();
@@ -20,21 +27,32 @@ export default async function DashboardPage() {
     .single();
 
   const role = getUserRole(user);
-  const displayRole = role === "admin" ? "Admin" : "Saljare";
+  const isAdminUser = role === "admin";
+
+  const today = new Date().toLocaleDateString("sv-SE", {
+    weekday: "long",
+    year: "numeric",
+    month: "long",
+    day: "numeric",
+  });
 
   return (
-    <div className="flex min-h-screen items-center justify-center px-4">
-      <div className="text-center">
-        <h1 className="text-3xl font-bold tracking-tight">
-          Valkommen, {profile?.namn ?? "Anvandare"}!
-        </h1>
-        <p className="mt-2 text-muted-foreground">
-          Roll: {displayRole}
-        </p>
-        <p className="mt-4 text-sm text-muted-foreground">
-          Instrumentpanelen byggs i nasta plan.
-        </p>
-      </div>
+    <div className="mx-auto max-w-2xl space-y-6">
+      <Card>
+        <CardHeader>
+          <CardTitle className="text-2xl">
+            Valkommen, {profile?.namn ?? "Anvandare"}!
+          </CardTitle>
+          <CardDescription>
+            {isAdminUser
+              ? "Du har tillgang till alla administrativa funktioner."
+              : "Du kan skapa och hantera offerter."}
+          </CardDescription>
+        </CardHeader>
+        <CardContent>
+          <p className="text-sm text-muted-foreground">{today}</p>
+        </CardContent>
+      </Card>
     </div>
   );
 }
