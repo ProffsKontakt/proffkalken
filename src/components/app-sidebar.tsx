@@ -11,6 +11,7 @@ import {
   Calculator,
   FileText,
   Sun,
+  ClipboardList,
 } from "lucide-react"
 import type { Profile } from "@/lib/types/roles"
 import {
@@ -52,6 +53,7 @@ const adminNavGroups: NavGroup[] = [
       { title: "Produkter", href: "/admin/products", icon: Package },
       { title: "Installatorer", href: "/admin/installers", icon: Wrench },
       { title: "Prissattning", href: "/admin/pricing", icon: Banknote },
+      { title: "Inloggningslogg", href: "/admin/audit", icon: ClipboardList },
     ],
   },
   {
