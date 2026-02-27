@@ -31,11 +31,13 @@ Decimal phases appear between their surrounding integers in numeric order.
   3. User can log out from any page and is returned to login
   4. Admin user sees margin/cost data in the UI that a salesperson user does not
   5. API responses contain no sensitive pricing fields when requested by a salesperson account (verified via browser network tab)
-**Plans**: TBD
+**Plans**: 4 plans
 
 Plans:
-- [ ] 01-01: TBD
-- [ ] 01-02: TBD
+- [ ] 01-01-PLAN.md — Project scaffolding, database schema, RLS policies, Supabase utilities
+- [ ] 01-02-PLAN.md — Authentication flow (login page, server actions, session persistence)
+- [ ] 01-03-PLAN.md — App shell with responsive sidebar, theme toggle, role-based navigation
+- [ ] 01-04-PLAN.md — Admin user management, login audit, end-to-end role verification
 
 ### Phase 2: Product & Installer Management
 **Goal**: Admins can fully manage the product catalog, installers, and the complete pricing chain (purchase price, installer fee, PK markup, customer price) -- the data foundation all calculations depend on
@@ -121,7 +123,7 @@ Phases execute in numeric order: 1 -> 2 -> 3 -> 4 -> 5 -> 6
 
 | Phase | Plans Complete | Status | Completed |
 |-------|----------------|--------|-----------|
-| 1. Foundation | 0/? | Not started | - |
+| 1. Foundation | 0/4 | Planned | - |
 | 2. Product & Installer Management | 0/? | Not started | - |
 | 3. Calculator Engine | 0/? | Not started | - |
 | 4. Green Tech Deduction | 0/? | Not started | - |
