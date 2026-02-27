@@ -43,12 +43,17 @@ export interface SalespersonProductDTO {
 }
 
 /**
- * Extract user role from Supabase user JWT claims.
- * Falls back to 'saljare' if role is not set.
+ * Extract user role from Supabase user object.
+ * Checks app_metadata.user_role (set by admin API and custom access token hook),
+ * then user_metadata.role (set during user creation), then defaults to 'saljare'.
  */
 export function getUserRole(user: User | null): UserRole {
   if (!user) return "saljare";
-  return (user.app_metadata?.user_role as UserRole) || "saljare";
+  const role =
+    (user.app_metadata?.user_role as UserRole) ||
+    (user.user_metadata?.role as UserRole) ||
+    "saljare";
+  return role === "admin" ? "admin" : "saljare";
 }
 
 /**

@@ -100,6 +100,7 @@ export async function createUser(
     password,
     email_confirm: true,
     user_metadata: { namn, role, provision_model },
+    app_metadata: { user_role: role },
   });
 
   if (error) {

@@ -53,7 +53,10 @@ export async function middleware(request: NextRequest) {
 
   // Admin route protection: non-admins cannot access /admin paths
   if (user && request.nextUrl.pathname.startsWith("/admin")) {
-    const userRole = user.app_metadata?.user_role || "saljare";
+    const userRole =
+      user.app_metadata?.user_role ||
+      user.user_metadata?.role ||
+      "saljare";
     if (userRole !== "admin") {
       const url = request.nextUrl.clone();
       url.pathname = "/";
