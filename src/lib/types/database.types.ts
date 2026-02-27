@@ -46,6 +46,7 @@ export interface Database {
           created_at?: string;
           updated_at?: string;
         };
+        Relationships: [];
       };
       installers: {
         Row: {
@@ -78,6 +79,7 @@ export interface Database {
           created_at?: string;
           updated_at?: string;
         };
+        Relationships: [];
       };
       products: {
         Row: {
@@ -116,6 +118,7 @@ export interface Database {
           created_at?: string;
           updated_at?: string;
         };
+        Relationships: [];
       };
       product_prices: {
         Row: {
@@ -154,6 +157,22 @@ export interface Database {
           created_at?: string;
           updated_at?: string;
         };
+        Relationships: [
+          {
+            foreignKeyName: "product_prices_product_id_fkey";
+            columns: ["product_id"];
+            isOneToOne: false;
+            referencedRelation: "products";
+            referencedColumns: ["id"];
+          },
+          {
+            foreignKeyName: "product_prices_installer_id_fkey";
+            columns: ["installer_id"];
+            isOneToOne: false;
+            referencedRelation: "installers";
+            referencedColumns: ["id"];
+          },
+        ];
       };
       roof_types: {
         Row: {
@@ -174,6 +193,7 @@ export interface Database {
           installation_cost?: number;
           created_at?: string;
         };
+        Relationships: [];
       };
       green_tech_rules: {
         Row: {
@@ -203,6 +223,7 @@ export interface Database {
           valid_to?: string | null;
           created_at?: string;
         };
+        Relationships: [];
       };
       quotes: {
         Row: {
@@ -259,6 +280,29 @@ export interface Database {
           created_at?: string;
           updated_at?: string;
         };
+        Relationships: [
+          {
+            foreignKeyName: "quotes_user_id_fkey";
+            columns: ["user_id"];
+            isOneToOne: false;
+            referencedRelation: "profiles";
+            referencedColumns: ["id"];
+          },
+          {
+            foreignKeyName: "quotes_installer_id_fkey";
+            columns: ["installer_id"];
+            isOneToOne: false;
+            referencedRelation: "installers";
+            referencedColumns: ["id"];
+          },
+          {
+            foreignKeyName: "quotes_roof_type_id_fkey";
+            columns: ["roof_type_id"];
+            isOneToOne: false;
+            referencedRelation: "roof_types";
+            referencedColumns: ["id"];
+          },
+        ];
       };
       quote_items: {
         Row: {
@@ -291,6 +335,29 @@ export interface Database {
           total_customer_price?: number;
           created_at?: string;
         };
+        Relationships: [
+          {
+            foreignKeyName: "quote_items_quote_id_fkey";
+            columns: ["quote_id"];
+            isOneToOne: false;
+            referencedRelation: "quotes";
+            referencedColumns: ["id"];
+          },
+          {
+            foreignKeyName: "quote_items_product_id_fkey";
+            columns: ["product_id"];
+            isOneToOne: false;
+            referencedRelation: "products";
+            referencedColumns: ["id"];
+          },
+          {
+            foreignKeyName: "quote_items_product_price_id_fkey";
+            columns: ["product_price_id"];
+            isOneToOne: false;
+            referencedRelation: "product_prices";
+            referencedColumns: ["id"];
+          },
+        ];
       };
     };
     Views: {
@@ -300,10 +367,28 @@ export interface Database {
           installer_id: string;
           customer_price: number;
         };
+        Relationships: [
+          {
+            foreignKeyName: "product_prices_product_id_fkey";
+            columns: ["product_id"];
+            isOneToOne: false;
+            referencedRelation: "products";
+            referencedColumns: ["id"];
+          },
+          {
+            foreignKeyName: "product_prices_installer_id_fkey";
+            columns: ["installer_id"];
+            isOneToOne: false;
+            referencedRelation: "installers";
+            referencedColumns: ["id"];
+          },
+        ];
       };
     };
+    Functions: Record<string, never>;
     Enums: {
       product_type: ProductType;
     };
+    CompositeTypes: Record<string, never>;
   };
 }

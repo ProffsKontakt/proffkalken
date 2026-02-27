@@ -1,17 +1,68 @@
 "use server";
 
+import { revalidatePath } from "next/cache";
+import { redirect } from "next/navigation";
+import { z } from "zod";
+import { createClient } from "@/lib/supabase/server";
+
 export interface LoginState {
   error?: string;
 }
 
+const loginSchema = z.object({
+  email: z
+    .string()
+    .min(1, "E-postadress kravs")
+    .email("Ogiltigt e-postformat"),
+  password: z
+    .string()
+    .min(1, "Losenord kravs")
+    .min(6, "Losenord maste vara minst 6 tecken"),
+});
+
 export async function login(
   _prevState: LoginState,
-  _formData: FormData
+  formData: FormData
 ): Promise<LoginState> {
-  // Stub -- full implementation in Task 2
-  return { error: "Inte implementerat annu" };
+  const rawData = {
+    email: formData.get("email") as string,
+    password: formData.get("password") as string,
+  };
+
+  const parsed = loginSchema.safeParse(rawData);
+  if (!parsed.success) {
+    return { error: parsed.error.issues[0]?.message ?? "Ogiltiga uppgifter" };
+  }
+
+  const supabase = await createClient();
+
+  const { data, error } = await supabase.auth.signInWithPassword({
+    email: parsed.data.email,
+    password: parsed.data.password,
+  });
+
+  if (error || !data.user) {
+    return { error: "Fel e-postadress eller losenord" };
+  }
+
+  // Check if user account is active
+  const { data: profile } = await supabase
+    .from("profiles")
+    .select("is_active")
+    .eq("id", data.user.id)
+    .single();
+
+  if (profile && !profile.is_active) {
+    await supabase.auth.signOut();
+    return { error: "Ditt konto ar inaktiverat. Kontakta din administrator." };
+  }
+
+  revalidatePath("/", "layout");
+  redirect("/");
 }
 
 export async function logout(): Promise<void> {
-  // Stub -- full implementation in Task 2
+  const supabase = await createClient();
+  await supabase.auth.signOut();
+  redirect("/login");
 }
