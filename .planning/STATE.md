@@ -1,45 +1,67 @@
 # Project State
 
 ## Project Reference
+
 See: .planning/PROJECT.md (updated 2026-02-27)
-**Core value:** Säljare ska snabbt kunna räkna ut korrekta kundpriser med automatiskt grönt avdrag och se exakt hur deras provision påverkas — utan att se marginaler.
-**Current focus:** Project initialization — research complete, requirements next
 
-## Current Status
-- **Phase:** Project initialization (new-project workflow)
-- **Step completed:** Step 6 — Research (all 4 research files + SUMMARY.md written and committed)
-- **Next step:** Step 7 — Define Requirements (read FEATURES.md, present categories, user scopes v1/v2)
-- **Then:** Step 8 — Create Roadmap (spawn roadmapper)
+**Core value:** Saljare ska snabbt kunna rakna ut korrekta kundpriser med automatiskt gront avdrag och se exakt hur deras provision paverkas -- utan att se marginaler.
+**Current focus:** Phase 1 - Foundation
 
-## Completed Artifacts
-| Artifact | Status |
-|----------|--------|
-| `.planning/PROJECT.md` | Committed |
-| `.planning/config.json` | Committed (yolo, standard, parallel, quality) |
-| `.planning/research/STACK.md` | Committed |
-| `.planning/research/FEATURES.md` | Committed |
-| `.planning/research/ARCHITECTURE.md` | Committed |
-| `.planning/research/PITFALLS.md` | Committed |
-| `.planning/research/SUMMARY.md` | Committed |
+## Current Position
 
-## Config
-- Mode: yolo
-- Depth: standard (5-8 phases, 3-5 plans each)
-- Parallelization: true
-- Commit docs: true
-- Model profile: quality (opus for research/roadmap)
-- Workflow: research=true, plan_check=true, verifier=true
+Phase: 1 of 6 (Foundation)
+Plan: 0 of ? in current phase
+Status: Ready to plan
+Last activity: 2026-02-27 -- Roadmap created with 6 phases covering 38 requirements
 
-## Resume Instructions
-Run `/gsd:new-project` — it will detect existing artifacts and resume from Step 7 (Define Requirements).
+Progress: [░░░░░░░░░░] 0%
 
-If that doesn't work, manually continue the new-project workflow:
-1. Read `.planning/research/FEATURES.md` for feature categories
-2. Present features by category, user selects v1/v2/out-of-scope (use AskUserQuestion multiSelect)
-3. Generate `.planning/REQUIREMENTS.md` with REQ-IDs
-4. Spawn gsd-roadmapper to create `.planning/ROADMAP.md`
-5. Present roadmap for approval
-6. Done — next is `/gsd:discuss-phase 1`
+## Performance Metrics
+
+**Velocity:**
+- Total plans completed: 0
+- Average duration: -
+- Total execution time: 0 hours
+
+**By Phase:**
+
+| Phase | Plans | Total | Avg/Plan |
+|-------|-------|-------|----------|
+| - | - | - | - |
+
+**Recent Trend:**
+- Last 5 plans: -
+- Trend: -
+
+*Updated after each plan completion*
+
+## Accumulated Context
+
+### Decisions
+
+Decisions are logged in PROJECT.md Key Decisions table.
+Recent decisions affecting current work:
+
+- Stack: Next.js 15 (App Router) + Supabase (PostgreSQL + Auth + RLS) + Tailwind/shadcn/ui + Vercel
+- Three-layer security: Application -> Database RLS -> Frontend isolation
+- All calculations server-side only
+- Separate response types per role (AdminDTO vs SalespersonDTO)
+
+### Pending Todos
+
+None yet.
+
+### Blockers/Concerns
+
+- Green tech calculation must match existing Excel exactly -- salespeople will compare
+- Commission rounding: use integer math (ore), round only at display
+- Pipedrive API credentials needed before Phase 6
+
+## Session Continuity
+
+Last session: 2026-02-27
+Stopped at: Roadmap created, ready for Phase 1 planning
+Resume file: None
 
 ---
-*Last updated: 2026-02-27 after research completion*
+*Last updated: 2026-02-27 after roadmap creation*

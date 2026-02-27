@@ -1,117 +1,117 @@
-# Requirements: Solcellskalkylator — ProffsKontakt
+# Requirements: Solcellskalkylator -- ProffsKontakt
 
 **Defined:** 2026-02-27
-**Core Value:** Säljare ska snabbt kunna räkna ut korrekta kundpriser med automatiskt grönt avdrag och se exakt hur deras provision påverkas av prisändringar — utan att någonsin se bolagets marginaler.
+**Core Value:** Saljare ska snabbt kunna rakna ut korrekta kundpriser med automatiskt gront avdrag och se exakt hur deras provision paverkas av prisandringar -- utan att nagonsin se bolagets marginaler.
 
 ## v1 Requirements
 
 ### Autentisering
 
-- [ ] **AUTH-01**: Användare kan logga in med email och lösenord
-- [ ] **AUTH-02**: Användarsession kvarstår vid sidladdning
-- [ ] **AUTH-03**: Användare kan logga ut
+- [ ] **AUTH-01**: Anvandare kan logga in med email och losenord
+- [ ] **AUTH-02**: Anvandarsession kvarstar vid sidladdning
+- [ ] **AUTH-03**: Anvandare kan logga ut
 
-### Rollbaserad åtkomst
+### Rollbaserad atkomst
 
-- [ ] **ROLE-01**: Admin (Julian, Viktor) ser full priskedja: inköpspris, installatörsarvode, PK-marginal, kundpris
-- [ ] **ROLE-02**: Säljare ser bara kundpriser, grönt avdrag och egen provision — aldrig inköp/marginaler
-- [ ] **ROLE-03**: API-svar filtreras server-side per roll — ingen dataläcka via nätverksflik eller DOM
+- [ ] **ROLE-01**: Admin (Julian, Viktor) ser full priskedja: inkopspris, installatorsarvode, PK-marginal, kundpris
+- [ ] **ROLE-02**: Saljare ser bara kundpriser, gront avdrag och egen provision -- aldrig inkop/marginaler
+- [ ] **ROLE-03**: API-svar filtreras server-side per roll -- ingen datalacka via natverksflik eller DOM
 
 ### Produktkatalog
 
-- [ ] **PROD-01**: Stöd för produkttyper: batterier, solpaneler, växelriktare, smartmätare, kablage, montagesystem, extrakomponenter
-- [ ] **PROD-02**: Varje produkt har inköpspris (admin), installatörsarvode, PK-påslag och kundpris (ex moms)
-- [ ] **PROD-03**: Produkter kopplade till installatör (t.ex. Sun-Bro AB/Dainius, Helios/Julian & Viktor)
+- [ ] **PROD-01**: Stod for produkttyper: batterier, solpaneler, vaxelriktare, smartmatare, kablage, montagesystem, extrakomponenter
+- [ ] **PROD-02**: Varje produkt har inkopspris (admin), installatorsarvode, PK-paslag och kundpris (ex moms)
+- [ ] **PROD-03**: Produkter kopplade till installator (t.ex. Sun-Bro AB/Dainius, Helios/Julian & Viktor)
 
-### Installatörshantering
+### Installatorshantering
 
-- [ ] **INST-01**: Admin kan skapa/redigera installatörer med namn, kontaktperson och arvodesstruktur
-- [ ] **INST-02**: Produktpriser kan variera per installatör (olika inköps-/arvodespriser)
-- [ ] **INST-03**: Säljare väljer installatör per kalkyl
+- [ ] **INST-01**: Admin kan skapa/redigera installatorer med namn, kontaktperson och arvodesstruktur
+- [ ] **INST-02**: Produktpriser kan variera per installator (olika inkops-/arvodespriser)
+- [ ] **INST-03**: Saljare valjer installator per kalkyl
 
 ### Priskalkylator
 
-- [ ] **CALC-01**: Säljare väljer produkter och ser realtidsuppdaterat kundpris
-- [ ] **CALC-02**: Priser visas ex moms med automatisk ink moms-beräkning (25%)
-- [ ] **CALC-03**: Admin ser täckningsbidrag (TB% och TB kr) per produkt och per offert
+- [ ] **CALC-01**: Saljare valjer produkter och ser realtidsuppdaterat kundpris
+- [ ] **CALC-02**: Priser visas ex moms med automatisk ink moms-berakning (25%)
+- [ ] **CALC-03**: Admin ser tackningsbidrag (TB% och TB kr) per produkt och per offert
 
 ### Kundtyp
 
-- [ ] **CUST-01**: Säljare väljer kundtyp: privatperson eller företag
-- [ ] **CUST-02**: Privatperson: grönt avdrag beräknas och visas
-- [ ] **CUST-03**: Företag: ingen grönt avdrag, men kan lyfta momsen — visas tydligt
+- [ ] **CUST-01**: Saljare valjer kundtyp: privatperson eller foretag
+- [ ] **CUST-02**: Privatperson: gront avdrag beraknas och visas
+- [ ] **CUST-03**: Foretag: ingen gront avdrag, men kan lyfta momsen -- visas tydligt
 
-### Grönt avdrag
+### Gront avdrag
 
-- [ ] **GREEN-01**: Automatisk beräkning: 48,5% på batteri ink moms, 14,55% på solpaneler ink moms
-- [ ] **GREEN-02**: Växelriktare allokeras till solpanelsdelen vid kombo-installation, till batteridelen vid enbart batteri (mikroproducent)
-- [ ] **GREEN-03**: Stöd för 1-2 fastighetsägare (50 000 kr / 100 000 kr tak)
-- [ ] **GREEN-04**: Visar pris efter grönt avdrag samt avdragsbelopp separat
+- [ ] **GREEN-01**: Automatisk berakning: 48,5% pa batteri ink moms, 14,55% pa solpaneler ink moms
+- [ ] **GREEN-02**: Vaxelriktare allokeras till solpanelsdelen vid kombo-installation, till batteridelen vid enbart batteri (mikroproducent)
+- [ ] **GREEN-03**: Stod for 1-2 fastighetsagare (50 000 kr / 100 000 kr tak)
+- [ ] **GREEN-04**: Visar pris efter gront avdrag samt avdragsbelopp separat
 
 ### Provisionskalkylator
 
-- [ ] **COMM-01**: Två provisionsmodeller: 100% provision (ingen grundlön) och 50% reducerad (15 000 kr grundlön)
-- [ ] **COMM-02**: Säljare kan justera kundpris och se realtidsuppdatering av sin provision
-- [ ] **COMM-03**: Arbetsgivaravgift (31,42%) inräknad i provisionskostnad
-- [ ] **COMM-04**: ±500 kr brutto per ±1 000 kr prisändring mot kund
+- [ ] **COMM-01**: Tva provisionsmodeller: 100% provision (ingen grundlon) och 50% reducerad (15 000 kr grundlon)
+- [ ] **COMM-02**: Saljare kan justera kundpris och se realtidsuppdatering av sin provision
+- [ ] **COMM-03**: Arbetsgivaravgift (31,42%) inraknad i provisionskostnad
+- [ ] **COMM-04**: +/-500 kr brutto per +/-1 000 kr prisandring mot kund
 
 ### Taktyp
 
-- [ ] **ROOF-01**: Taktyp (tegel, plåt, papp etc.) påverkar monteringskostnad
-- [ ] **ROOF-02**: Monteringskostnad ingår i totalpris och grönt avdrag-beräkning
+- [ ] **ROOF-01**: Taktyp (tegel, plat, papp etc.) paverkar monteringskostnad
+- [ ] **ROOF-02**: Monteringskostnad ingar i totalpris och gront avdrag-berakning
 
 ### Solpanelssektion
 
-- [ ] **SOLAR-01**: Antal paneler, watt per panel, beräknad systemstorlek (kWp)
-- [ ] **SOLAR-02**: Växelriktare kopplad till systemstorlek
+- [ ] **SOLAR-01**: Antal paneler, watt per panel, beraknad systemstorlek (kWp)
+- [ ] **SOLAR-02**: Vaxelriktare kopplad till systemstorlek
 
 ### Admin-panel
 
-- [ ] **ADMIN-01**: CRUD för produkter (alla typer)
-- [ ] **ADMIN-02**: Redigera inköpspriser, installatörsarvoden, PK-marginaler
-- [ ] **ADMIN-03**: Hantera provisionsmodeller per säljare
-- [ ] **ADMIN-04**: Hantera installatörer (skapa/redigera/ta bort)
+- [ ] **ADMIN-01**: CRUD for produkter (alla typer)
+- [ ] **ADMIN-02**: Redigera inkopspriser, installatorsarvoden, PK-marginaler
+- [ ] **ADMIN-03**: Hantera provisionsmodeller per saljare
+- [ ] **ADMIN-04**: Hantera installatorer (skapa/redigera/ta bort)
 
 ### Pipedrive-integration
 
-- [ ] **PIPE-01**: Pusha kalkyldata (produktval, priser, grönt avdrag) till Pipedrive-deal
+- [ ] **PIPE-01**: Pusha kalkyldata (produktval, priser, gront avdrag) till Pipedrive-deal
 - [ ] **PIPE-02**: Koppla kalkyl till befintlig deal eller skapa ny
 
 ### Dashboard
 
-- [ ] **DASH-01**: Admin ser översikt: skapade kalkyler, marginaler, pipeline
-- [ ] **DASH-02**: Säljare ser egna kalkyler och intjänad provision
+- [ ] **DASH-01**: Admin ser oversikt: skapade kalkyler, marginaler, pipeline
+- [ ] **DASH-02**: Saljare ser egna kalkyler och intjanad provision
 
 ## v2 Requirements
 
 ### Offerthistorik
 
-- **HIST-01**: Spara och återöppna kalkyler per säljare
+- **HIST-01**: Spara och ateropna kalkyler per saljare
 - **HIST-02**: Admin kan granska alla sparade kalkyler
 
 ### Finansiering
 
-- **FIN-01**: LF Finans-integrering med finansieringsberäkningar
-- **FIN-02**: Visa månadsbetalning för kund
+- **FIN-01**: LF Finans-integrering med finansieringsberakningar
+- **FIN-02**: Visa manadsbetalning for kund
 
 ### GetAccept-integration
 
-- **GETACC-01**: Auto-generera offert i GetAccept från kalkyldata
+- **GETACC-01**: Auto-generera offert i GetAccept fran kalkyldata
 
 ### PDF-generering
 
-- **PDF-01**: Generera offert-PDF direkt från kalkyl
+- **PDF-01**: Generera offert-PDF direkt fran kalkyl
 
 ## Out of Scope
 
 | Feature | Reason |
 |---------|--------|
-| Kundportal | Internt verktyg — kunder ser offert via GetAccept |
-| Mobil-app | Webbapp i mobilwebbläsare räcker |
-| Solproduktionsestimering | Kräver takanalys, skuggning — helt annan produkt |
+| Kundportal | Internt verktyg -- kunder ser offert via GetAccept |
+| Mobil-app | Webbapp i mobilwebblasare racker |
+| Solproduktionsestimering | Kraver takanalys, skuggning -- helt annan produkt |
 | Kontraktshantering | GetAccept hanterar kontrakt |
-| E-handel / varukorg | Detta är en kalkylator, inte en webshop |
-| Komplex BI/rapportering | Använd Pipedrive-rapporter eller exportera data |
+| E-handel / varukorg | Detta ar en kalkylator, inte en webshop |
+| Komplex BI/rapportering | Anvand Pipedrive-rapporter eller exportera data |
 
 ## Traceability
 
@@ -119,13 +119,50 @@ Which phases cover which requirements. Updated during roadmap creation.
 
 | Requirement | Phase | Status |
 |-------------|-------|--------|
-| — | — | Pending |
+| AUTH-01 | Phase 1 | Pending |
+| AUTH-02 | Phase 1 | Pending |
+| AUTH-03 | Phase 1 | Pending |
+| ROLE-01 | Phase 1 | Pending |
+| ROLE-02 | Phase 1 | Pending |
+| ROLE-03 | Phase 1 | Pending |
+| PROD-01 | Phase 2 | Pending |
+| PROD-02 | Phase 2 | Pending |
+| PROD-03 | Phase 2 | Pending |
+| INST-01 | Phase 2 | Pending |
+| INST-02 | Phase 2 | Pending |
+| INST-03 | Phase 2 | Pending |
+| ADMIN-01 | Phase 2 | Pending |
+| ADMIN-02 | Phase 2 | Pending |
+| ADMIN-03 | Phase 2 | Pending |
+| ADMIN-04 | Phase 2 | Pending |
+| CALC-01 | Phase 3 | Pending |
+| CALC-02 | Phase 3 | Pending |
+| CALC-03 | Phase 3 | Pending |
+| CUST-01 | Phase 3 | Pending |
+| CUST-02 | Phase 3 | Pending |
+| CUST-03 | Phase 3 | Pending |
+| ROOF-01 | Phase 3 | Pending |
+| ROOF-02 | Phase 3 | Pending |
+| SOLAR-01 | Phase 3 | Pending |
+| SOLAR-02 | Phase 3 | Pending |
+| GREEN-01 | Phase 4 | Pending |
+| GREEN-02 | Phase 4 | Pending |
+| GREEN-03 | Phase 4 | Pending |
+| GREEN-04 | Phase 4 | Pending |
+| COMM-01 | Phase 5 | Pending |
+| COMM-02 | Phase 5 | Pending |
+| COMM-03 | Phase 5 | Pending |
+| COMM-04 | Phase 5 | Pending |
+| PIPE-01 | Phase 6 | Pending |
+| PIPE-02 | Phase 6 | Pending |
+| DASH-01 | Phase 6 | Pending |
+| DASH-02 | Phase 6 | Pending |
 
 **Coverage:**
-- v1 requirements: 33 total
-- Mapped to phases: 0
-- Unmapped: 33 ⚠️
+- v1 requirements: 38 total
+- Mapped to phases: 38
+- Unmapped: 0
 
 ---
 *Requirements defined: 2026-02-27*
-*Last updated: 2026-02-27 after initial definition*
+*Last updated: 2026-02-27 after roadmap creation*
