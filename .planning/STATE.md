@@ -10,27 +10,27 @@ See: .planning/PROJECT.md (updated 2026-02-27)
 ## Current Position
 
 Phase: 1 of 6 (Foundation)
-Plan: 2 of 4 in current phase
+Plan: 3 of 4 in current phase
 Status: Executing
-Last activity: 2026-02-27 -- Completed 01-02 authentication flow
+Last activity: 2026-02-27 -- Completed 01-03 app shell and sidebar navigation
 
-Progress: [██░░░░░░░░] 12%
+Progress: [██░░░░░░░░] 18%
 
 ## Performance Metrics
 
 **Velocity:**
-- Total plans completed: 2
-- Average duration: ~7 min
-- Total execution time: ~14 min
+- Total plans completed: 3
+- Average duration: ~9 min
+- Total execution time: ~27 min
 
 **By Phase:**
 
 | Phase | Plans | Total | Avg/Plan |
 |-------|-------|-------|----------|
-| 1. Foundation | 2/4 | ~14 min | ~7 min |
+| 1. Foundation | 3/4 | ~27 min | ~9 min |
 
 **Recent Trend:**
-- Last 5 plans: 01-01 (~8 min), 01-02 (~6 min)
+- Last 5 plans: 01-01 (~8 min), 01-02 (~6 min), 01-03 (~13 min)
 - Trend: Stable
 
 *Updated after each plan completion*
@@ -50,6 +50,10 @@ Recent decisions affecting current work:
 - useActionState (React 19) for server action state management (01-02)
 - Route groups: (auth) for login, (dashboard) for authenticated pages (01-02)
 - Deactivated users signed out immediately after auth check (01-02)
+- SidebarProvider wraps all dashboard content; SidebarInset contains header + main (01-03)
+- Role detection uses Profile.role directly in client components (01-03)
+- Navigation items defined as static arrays filtered by role (01-03)
+- UserNav in SidebarFooter with dropdown for logout (01-03)
 
 ### Pending Todos
 
@@ -64,8 +68,8 @@ None yet.
 ## Session Continuity
 
 Last session: 2026-02-27
-Stopped at: Completed 01-02-PLAN.md (authentication flow)
-Resume file: .planning/phases/01-foundation/01-02-SUMMARY.md
+Stopped at: Completed 01-03-PLAN.md (app shell and sidebar navigation)
+Resume file: .planning/phases/01-foundation/01-03-SUMMARY.md
 
 ---
-*Last updated: 2026-02-27 after 01-02 execution*
+*Last updated: 2026-02-27 after 01-03 execution*

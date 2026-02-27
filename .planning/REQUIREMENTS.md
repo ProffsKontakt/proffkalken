@@ -13,8 +13,8 @@
 
 ### Rollbaserad atkomst
 
-- [ ] **ROLE-01**: Admin (Julian, Viktor) ser full priskedja: inkopspris, installatorsarvode, PK-marginal, kundpris
-- [ ] **ROLE-02**: Saljare ser bara kundpriser, gront avdrag och egen provision -- aldrig inkop/marginaler
+- [x] **ROLE-01**: Admin (Julian, Viktor) ser full priskedja: inkopspris, installatorsarvode, PK-marginal, kundpris
+- [x] **ROLE-02**: Saljare ser bara kundpriser, gront avdrag och egen provision -- aldrig inkop/marginaler
 - [ ] **ROLE-03**: API-svar filtreras server-side per roll -- ingen datalacka via natverksflik eller DOM
 
 ### Produktkatalog
