@@ -4,7 +4,7 @@ import { revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
 import { z } from "zod";
 
-import { createClient, getAuthUser } from "@/lib/supabase/server";
+import { getAuth } from "@/lib/supabase/server";
 import { createAdminClient } from "@/lib/supabase/admin";
 import { getUserRole } from "@/lib/types/roles";
 import type { Profile } from "@/lib/types/roles";
@@ -34,10 +34,9 @@ const resetPasswordSchema = z.object({
 // ---------------------------------------------------------------------------
 
 async function requireAdmin() {
-  const user = await getAuthUser();
+  const { supabase, user } = await getAuth();
   if (!user) redirect("/login");
   if (getUserRole(user) !== "admin") redirect("/");
-  const supabase = await createClient();
   return { supabase, user };
 }
 

@@ -1,4 +1,4 @@
-import { createClient } from "@/lib/supabase/server";
+import { getAuth } from "@/lib/supabase/server";
 import { createAdminClient } from "@/lib/supabase/admin";
 import {
   Table,
@@ -19,7 +19,7 @@ interface AuditEntry {
 
 export default async function AdminAuditPage() {
   // Auth + admin role verified by middleware and layout
-  const supabase = await createClient();
+  const { supabase } = await getAuth();
   const adminClient = createAdminClient();
 
   // Parallel fetch: auth users + profiles

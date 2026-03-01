@@ -1,4 +1,4 @@
-import { createClient, getAuthUser } from "@/lib/supabase/server";
+import { getAuth } from "@/lib/supabase/server";
 import { getUserRole } from "@/lib/types/roles";
 import {
   Card,
@@ -9,8 +9,8 @@ import {
 } from "@/components/ui/card";
 
 export default async function DashboardPage() {
-  const user = (await getAuthUser())!;
-  const supabase = await createClient();
+  const { supabase, user: authUser } = await getAuth();
+  const user = authUser!;
 
   const { data: profile } = await supabase
     .from("profiles")

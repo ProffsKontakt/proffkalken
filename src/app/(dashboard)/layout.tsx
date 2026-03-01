@@ -1,5 +1,5 @@
 import { redirect } from "next/navigation";
-import { createClient, getAuthUser } from "@/lib/supabase/server";
+import { getAuth } from "@/lib/supabase/server";
 import type { Profile } from "@/lib/types/roles";
 import { AppSidebar } from "@/components/app-sidebar";
 import { ThemeToggle } from "@/components/theme-toggle";
@@ -15,13 +15,12 @@ export default async function DashboardLayout({
 }: {
   children: React.ReactNode;
 }) {
-  const user = await getAuthUser();
+  const { supabase, user } = await getAuth();
 
   if (!user) {
     redirect("/login");
   }
 
-  const supabase = await createClient();
   const { data: profile } = await supabase
     .from("profiles")
     .select("id, namn, email, role, provision_model, is_active")

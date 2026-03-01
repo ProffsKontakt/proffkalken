@@ -29,14 +29,23 @@ export async function createClient() {
 }
 
 /**
- * Request-scoped cached getUser(). React's cache() deduplicates across
+ * Request-scoped cached auth. React's cache() deduplicates across
  * the entire server render so layout, page, and actions share ONE
- * Supabase auth round-trip instead of 2-3 separate ones.
+ * Supabase client + auth round-trip instead of 2-3 separate ones.
+ *
+ * Returns the same client that performed getUser(), ensuring any
+ * token refresh is preserved for subsequent queries (critical for RLS).
  */
-export const getAuthUser = cache(async () => {
+export const getAuth = cache(async () => {
   const supabase = await createClient();
   const {
     data: { user },
   } = await supabase.auth.getUser();
+  return { supabase, user };
+});
+
+/** Convenience shorthand — returns just the user. */
+export const getAuthUser = cache(async () => {
+  const { user } = await getAuth();
   return user;
 });

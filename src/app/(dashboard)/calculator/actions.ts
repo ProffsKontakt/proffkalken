@@ -4,7 +4,7 @@ import { revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
 import { z } from "zod";
 
-import { createClient, getAuthUser } from "@/lib/supabase/server";
+import { getAuth } from "@/lib/supabase/server";
 import { getUserRole } from "@/lib/types/roles";
 
 // ---------------------------------------------------------------------------
@@ -45,10 +45,9 @@ export interface GreenTechRule {
 // ---------------------------------------------------------------------------
 
 export async function getCalculatorData() {
-  const user = await getAuthUser();
+  const { supabase, user } = await getAuth();
   if (!user) redirect("/login");
 
-  const supabase = await createClient();
   const role = getUserRole(user);
 
   const [installersRes, roofTypesRes, greenRulesRes] = await Promise.all([
@@ -77,10 +76,9 @@ export async function getCalculatorData() {
 export async function getProductsForInstaller(
   installerId: string
 ): Promise<CalculatorProduct[]> {
-  const user = await getAuthUser();
+  const { supabase, user } = await getAuth();
   if (!user) return [];
 
-  const supabase = await createClient();
   const role = getUserRole(user);
 
   if (role === "admin") {
@@ -168,7 +166,7 @@ export type SaveQuoteInput = z.infer<typeof saveQuoteSchema>;
 export async function saveQuote(
   input: SaveQuoteInput
 ): Promise<{ success?: boolean; quoteId?: string; error?: string }> {
-  const user = await getAuthUser();
+  const { supabase, user } = await getAuth();
   if (!user) redirect("/login");
 
   const validation = saveQuoteSchema.safeParse(input);
@@ -176,7 +174,6 @@ export async function saveQuote(
     return { error: validation.error.issues[0].message };
   }
 
-  const supabase = await createClient();
   const d = validation.data;
   const role = getUserRole(user);
 
