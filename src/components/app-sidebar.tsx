@@ -1,7 +1,8 @@
 "use client"
 
+import { useState, useTransition } from "react"
 import Link from "next/link"
-import { usePathname } from "next/navigation"
+import { usePathname, useRouter } from "next/navigation"
 import {
   LayoutDashboard,
   Users,
@@ -86,8 +87,28 @@ interface AppSidebarProps {
 
 export function AppSidebar({ user }: AppSidebarProps) {
   const pathname = usePathname()
+  const router = useRouter()
+  const [isPending, startTransition] = useTransition()
+  const [pendingHref, setPendingHref] = useState<string | null>(null)
   const isAdminUser = user.role === "admin"
   const navGroups = isAdminUser ? adminNavGroups : salespersonNavGroups
+
+  // Use the pending href for instant highlight, fall back to actual pathname
+  const activePath = pendingHref ?? pathname
+
+  function handleNav(href: string, e: React.MouseEvent) {
+    e.preventDefault()
+    if (href === pathname) return
+    setPendingHref(href)
+    startTransition(() => {
+      router.push(href)
+    })
+  }
+
+  // Clear pending state once navigation completes (pathname catches up)
+  if (pendingHref && pathname === pendingHref && !isPending) {
+    setPendingHref(null)
+  }
 
   return (
     <Sidebar>
@@ -109,8 +130,8 @@ export function AppSidebar({ user }: AppSidebarProps) {
                 {group.items.map((item) => {
                   const isActive =
                     item.href === "/"
-                      ? pathname === "/"
-                      : pathname.startsWith(item.href)
+                      ? activePath === "/"
+                      : activePath.startsWith(item.href)
 
                   return (
                     <SidebarMenuItem key={item.href}>
@@ -119,7 +140,10 @@ export function AppSidebar({ user }: AppSidebarProps) {
                         isActive={isActive}
                         tooltip={item.title}
                       >
-                        <Link href={item.href}>
+                        <Link
+                          href={item.href}
+                          onClick={(e) => handleNav(item.href, e)}
+                        >
                           <item.icon className="h-4 w-4" />
                           <span>{item.title}</span>
                         </Link>
