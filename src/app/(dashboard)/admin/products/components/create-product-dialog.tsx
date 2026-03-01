@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useTransition } from "react";
+import { useRef, useState, useTransition } from "react";
 import { Plus, Loader2 } from "lucide-react";
 import { createProduct } from "../actions";
 import { Button } from "@/components/ui/button";
@@ -28,6 +28,7 @@ export function CreateProductDialog() {
   const [isPending, startTransition] = useTransition();
   const [serverError, setServerError] = useState("");
   const [type, setType] = useState("solpanel");
+  const dialogRef = useRef<HTMLDivElement>(null);
 
   function handleSubmit(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault();
@@ -62,7 +63,7 @@ export function CreateProductDialog() {
           Lägg till produkt
         </Button>
       </DialogTrigger>
-      <DialogContent className="sm:max-w-md">
+      <DialogContent className="sm:max-w-md" ref={dialogRef}>
         <DialogHeader>
           <DialogTitle>Ny produkt</DialogTitle>
           <DialogDescription>
@@ -82,7 +83,7 @@ export function CreateProductDialog() {
               <SelectTrigger>
                 <SelectValue placeholder="Välj typ" />
               </SelectTrigger>
-              <SelectContent>
+              <SelectContent container={dialogRef.current}>
                 <SelectItem value="solpanel">Solpanel</SelectItem>
                 <SelectItem value="batteri">Batteri</SelectItem>
                 <SelectItem value="vaxelriktare">Växelriktare</SelectItem>

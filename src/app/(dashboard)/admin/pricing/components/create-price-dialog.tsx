@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useTransition } from "react";
+import { useRef, useState, useTransition } from "react";
 import { Plus, Loader2 } from "lucide-react";
 import { createPrice } from "../actions";
 import { Button } from "@/components/ui/button";
@@ -37,6 +37,7 @@ export function CreatePriceDialog({
   const [serverError, setServerError] = useState("");
   const [productId, setProductId] = useState("");
   const [installerId, setInstallerId] = useState("");
+  const dialogRef = useRef<HTMLDivElement>(null);
 
   function handleSubmit(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault();
@@ -79,7 +80,7 @@ export function CreatePriceDialog({
           Lägg till pris
         </Button>
       </DialogTrigger>
-      <DialogContent className="sm:max-w-md">
+      <DialogContent className="sm:max-w-md" ref={dialogRef}>
         <DialogHeader>
           <DialogTitle>Nytt produktpris</DialogTitle>
           <DialogDescription>
@@ -94,7 +95,7 @@ export function CreatePriceDialog({
               <SelectTrigger>
                 <SelectValue placeholder="Välj produkt" />
               </SelectTrigger>
-              <SelectContent>
+              <SelectContent container={dialogRef.current}>
                 {products.map((p) => (
                   <SelectItem key={p.id} value={p.id}>
                     {p.name}
@@ -110,7 +111,7 @@ export function CreatePriceDialog({
               <SelectTrigger>
                 <SelectValue placeholder="Välj installatör" />
               </SelectTrigger>
-              <SelectContent>
+              <SelectContent container={dialogRef.current}>
                 {installers.map((i) => (
                   <SelectItem key={i.id} value={i.id}>
                     {i.name}

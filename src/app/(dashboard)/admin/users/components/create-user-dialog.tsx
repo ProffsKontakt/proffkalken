@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useTransition } from "react";
+import { useRef, useState, useTransition } from "react";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { z } from "zod";
@@ -45,6 +45,7 @@ export function CreateUserDialog() {
   const [open, setOpen] = useState(false);
   const [isPending, startTransition] = useTransition();
   const [serverError, setServerError] = useState("");
+  const dialogRef = useRef<HTMLDivElement>(null);
 
   const {
     register,
@@ -101,7 +102,7 @@ export function CreateUserDialog() {
           Lägg till användare
         </Button>
       </DialogTrigger>
-      <DialogContent className="sm:max-w-md">
+      <DialogContent className="sm:max-w-md" ref={dialogRef}>
         <DialogHeader>
           <DialogTitle>Ny användare</DialogTitle>
           <DialogDescription>
@@ -168,7 +169,7 @@ export function CreateUserDialog() {
               <SelectTrigger>
                 <SelectValue placeholder="Välj roll" />
               </SelectTrigger>
-              <SelectContent>
+              <SelectContent container={dialogRef.current}>
                 <SelectItem value="admin">Admin</SelectItem>
                 <SelectItem value="saljare">Säljare</SelectItem>
               </SelectContent>
@@ -190,7 +191,7 @@ export function CreateUserDialog() {
               <SelectTrigger>
                 <SelectValue placeholder="Välj modell" />
               </SelectTrigger>
-              <SelectContent>
+              <SelectContent container={dialogRef.current}>
                 <SelectItem value="100">
                   100% — Full provision på hela affären
                 </SelectItem>
