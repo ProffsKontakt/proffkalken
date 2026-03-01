@@ -112,7 +112,7 @@ export async function toggleUserActive(
   userId: string,
   isActive: boolean
 ): Promise<{ success?: boolean; error?: string }> {
-  const { supabase } = await requireAdmin();
+  await requireAdmin();
 
   const adminClient = createAdminClient();
 
@@ -133,8 +133,8 @@ export async function toggleUserActive(
     if (unbanError) return { error: unbanError.message };
   }
 
-  // Update the profiles table
-  const { error: profileError } = await supabase
+  // Update the profiles table (use admin client to bypass RLS)
+  const { error: profileError } = await adminClient
     .from("profiles")
     .update({ is_active: !isActive })
     .eq("id", userId);

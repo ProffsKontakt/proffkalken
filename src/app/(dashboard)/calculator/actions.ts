@@ -91,16 +91,19 @@ export async function getProductsForInstaller(
 
     if (error || !data) return [];
 
-    return data.map((row) => ({
-      product_id: row.product_id,
-      product_name: (row.products as any)?.name ?? "",
-      product_type: (row.products as any)?.type ?? "",
-      brand: (row.products as any)?.brand ?? null,
-      watt_per_panel: (row.products as any)?.watt_per_panel ?? null,
-      capacity_kwh: (row.products as any)?.capacity_kwh ?? null,
-      customer_price: row.customer_price,
-      product_price_id: row.id,
-    }));
+    return data.map((row) => {
+      const prod = row.products as { name: string; type: string; brand: string | null; watt_per_panel: number | null; capacity_kwh: number | null } | null;
+      return {
+        product_id: row.product_id,
+        product_name: prod?.name ?? "",
+        product_type: prod?.type ?? "",
+        brand: prod?.brand ?? null,
+        watt_per_panel: prod?.watt_per_panel ?? null,
+        capacity_kwh: prod?.capacity_kwh ?? null,
+        customer_price: row.customer_price,
+        product_price_id: row.id,
+      };
+    });
   } else {
     // Saljare: use the customer_prices view + join products
     const { data: priceData, error: priceError } = await supabase
@@ -180,14 +183,7 @@ export async function saveQuote(
   // For saljare, resolve product_price_ids from the admin client
   let items = d.items;
   if (role !== "admin") {
-    // Look up product_price_ids for this installer
-    const { data: priceRows } = await supabase
-      .from("customer_prices")
-      .select("product_id, customer_price")
-      .eq("installer_id", d.installer_id);
-
-    // We need the actual product_price_id — query via admin or a helper
-    // Since saljare can't read product_prices, we use a server-side lookup
+    // Saljare can't read product_prices, so use a server-side lookup
     const { createAdminClient } = await import("@/lib/supabase/admin");
     const adminClient = createAdminClient();
     const { data: fullPrices } = await adminClient

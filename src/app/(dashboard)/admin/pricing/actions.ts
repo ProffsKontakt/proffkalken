@@ -5,6 +5,7 @@ import { redirect } from "next/navigation";
 import { z } from "zod";
 
 import { getAuth } from "@/lib/supabase/server";
+import { createAdminClient } from "@/lib/supabase/admin";
 import { getUserRole } from "@/lib/types/roles";
 
 // ---------------------------------------------------------------------------
@@ -35,7 +36,18 @@ async function requireAdmin() {
 // Queries
 // ---------------------------------------------------------------------------
 
-export async function getPrices() {
+interface PriceRow {
+  id: string;
+  purchase_price: number;
+  installer_fee: number;
+  pk_margin: number;
+  customer_price: number;
+  is_active: boolean;
+  products: { name: string; type: string } | null;
+  installers: { name: string } | null;
+}
+
+export async function getPrices(): Promise<PriceRow[]> {
   const { supabase } = await requireAdmin();
 
   const { data, error } = await supabase
@@ -48,7 +60,7 @@ export async function getPrices() {
     return [];
   }
 
-  return data ?? [];
+  return (data ?? []) as PriceRow[];
 }
 
 export async function getProductsAndInstallers() {
@@ -80,7 +92,7 @@ export async function getProductsAndInstallers() {
 export async function createPrice(
   formData: FormData
 ): Promise<{ success?: boolean; error?: string }> {
-  const { supabase } = await requireAdmin();
+  await requireAdmin();
 
   const raw = {
     product_id: formData.get("product_id") as string,
@@ -96,7 +108,8 @@ export async function createPrice(
     return { error: validation.error.issues[0].message };
   }
 
-  const { error } = await supabase.from("product_prices").insert(validation.data);
+  const admin = createAdminClient();
+  const { error } = await admin.from("product_prices").insert(validation.data);
 
   if (error) {
     if (error.message.includes("duplicate key") || error.message.includes("unique")) {
@@ -113,9 +126,10 @@ export async function togglePriceActive(
   id: string,
   isActive: boolean
 ): Promise<{ success?: boolean; error?: string }> {
-  const { supabase } = await requireAdmin();
+  await requireAdmin();
 
-  const { error } = await supabase
+  const admin = createAdminClient();
+  const { error } = await admin
     .from("product_prices")
     .update({ is_active: !isActive })
     .eq("id", id);

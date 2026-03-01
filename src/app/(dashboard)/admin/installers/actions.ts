@@ -5,6 +5,7 @@ import { redirect } from "next/navigation";
 import { z } from "zod";
 
 import { getAuth } from "@/lib/supabase/server";
+import { createAdminClient } from "@/lib/supabase/admin";
 import { getUserRole } from "@/lib/types/roles";
 
 // ---------------------------------------------------------------------------
@@ -33,7 +34,18 @@ async function requireAdmin() {
 // Queries
 // ---------------------------------------------------------------------------
 
-export async function getInstallers() {
+interface Installer {
+  id: string;
+  name: string;
+  contact_person: string | null;
+  email: string | null;
+  phone: string | null;
+  is_active: boolean;
+  created_at: string;
+  updated_at: string;
+}
+
+export async function getInstallers(): Promise<Installer[]> {
   const { supabase } = await requireAdmin();
 
   const { data, error } = await supabase
@@ -46,7 +58,7 @@ export async function getInstallers() {
     return [];
   }
 
-  return data ?? [];
+  return (data ?? []) as Installer[];
 }
 
 // ---------------------------------------------------------------------------
@@ -56,7 +68,7 @@ export async function getInstallers() {
 export async function createInstaller(
   formData: FormData
 ): Promise<{ success?: boolean; error?: string }> {
-  const { supabase } = await requireAdmin();
+  await requireAdmin();
 
   const raw = {
     name: formData.get("name") as string,
@@ -70,7 +82,8 @@ export async function createInstaller(
     return { error: validation.error.issues[0].message };
   }
 
-  const { error } = await supabase.from("installers").insert(validation.data);
+  const admin = createAdminClient();
+  const { error } = await admin.from("installers").insert(validation.data);
 
   if (error) return { error: error.message };
 
@@ -82,9 +95,10 @@ export async function toggleInstallerActive(
   id: string,
   isActive: boolean
 ): Promise<{ success?: boolean; error?: string }> {
-  const { supabase } = await requireAdmin();
+  await requireAdmin();
 
-  const { error } = await supabase
+  const admin = createAdminClient();
+  const { error } = await admin
     .from("installers")
     .update({ is_active: !isActive })
     .eq("id", id);

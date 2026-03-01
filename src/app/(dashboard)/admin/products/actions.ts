@@ -5,6 +5,7 @@ import { redirect } from "next/navigation";
 import { z } from "zod";
 
 import { getAuth } from "@/lib/supabase/server";
+import { createAdminClient } from "@/lib/supabase/admin";
 import { getUserRole } from "@/lib/types/roles";
 
 // ---------------------------------------------------------------------------
@@ -46,7 +47,17 @@ async function requireAdmin() {
 // Queries
 // ---------------------------------------------------------------------------
 
-export async function getProducts() {
+interface Product {
+  id: string;
+  name: string;
+  type: string;
+  brand: string | null;
+  capacity_kwh: number | null;
+  watt_per_panel: number | null;
+  is_active: boolean;
+}
+
+export async function getProducts(): Promise<Product[]> {
   const { supabase } = await requireAdmin();
 
   const { data, error } = await supabase
@@ -59,7 +70,7 @@ export async function getProducts() {
     return [];
   }
 
-  return data ?? [];
+  return (data ?? []) as Product[];
 }
 
 // ---------------------------------------------------------------------------
@@ -69,7 +80,7 @@ export async function getProducts() {
 export async function createProduct(
   formData: FormData
 ): Promise<{ success?: boolean; error?: string }> {
-  const { supabase } = await requireAdmin();
+  await requireAdmin();
 
   const raw = {
     name: formData.get("name") as string,
@@ -89,7 +100,8 @@ export async function createProduct(
     return { error: validation.error.issues[0].message };
   }
 
-  const { error } = await supabase.from("products").insert(validation.data);
+  const admin = createAdminClient();
+  const { error } = await admin.from("products").insert(validation.data);
 
   if (error) return { error: error.message };
 
@@ -101,9 +113,10 @@ export async function toggleProductActive(
   id: string,
   isActive: boolean
 ): Promise<{ success?: boolean; error?: string }> {
-  const { supabase } = await requireAdmin();
+  await requireAdmin();
 
-  const { error } = await supabase
+  const admin = createAdminClient();
+  const { error } = await admin
     .from("products")
     .update({ is_active: !isActive })
     .eq("id", id);
