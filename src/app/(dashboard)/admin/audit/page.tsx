@@ -52,7 +52,7 @@ export default async function AdminAuditPage() {
     .map((authUser) => {
       const profile = profileMap.get(authUser.id);
       return {
-        namn: profile?.namn ?? authUser.user_metadata?.namn ?? "Okand",
+        namn: profile?.namn ?? authUser.user_metadata?.namn ?? "Okänd",
         email: authUser.email ?? "",
         last_sign_in: authUser.last_sign_in_at ?? null,
         is_active: profile?.is_active ?? true,
@@ -85,15 +85,15 @@ export default async function AdminAuditPage() {
       <div>
         <h1 className="text-2xl font-bold tracking-tight">Inloggningslogg</h1>
         <p className="text-muted-foreground">
-          Oversikt over senaste inloggningar for alla anvandare
+          Översikt över senaste inloggningar för alla användare
         </p>
       </div>
 
       {authError ? (
         <div className="rounded-lg border bg-card p-6 text-center">
           <p className="text-muted-foreground">
-            Kunde inte hamta inloggningsloggen. Kontrollera att
-            SUPABASE_SERVICE_ROLE_KEY ar konfigurerad.
+            Kunde inte hämta inloggningsloggen. Kontrollera att
+            SUPABASE_SERVICE_ROLE_KEY är konfigurerad.
           </p>
         </div>
       ) : (
@@ -103,7 +103,7 @@ export default async function AdminAuditPage() {
             <Table>
               <TableHeader>
                 <TableRow>
-                  <TableHead>Anvandare</TableHead>
+                  <TableHead>Användare</TableHead>
                   <TableHead>E-post</TableHead>
                   <TableHead>Senaste inloggning</TableHead>
                   <TableHead>Status</TableHead>
@@ -116,7 +116,7 @@ export default async function AdminAuditPage() {
                       colSpan={4}
                       className="text-center text-muted-foreground py-8"
                     >
-                      Inga anvandare hittades
+                      Inga användare hittades
                     </TableCell>
                   </TableRow>
                 ) : (
@@ -150,7 +150,7 @@ export default async function AdminAuditPage() {
           <div className="md:hidden space-y-3">
             {auditEntries.length === 0 ? (
               <p className="text-center text-muted-foreground py-8">
-                Inga anvandare hittades
+                Inga användare hittades
               </p>
             ) : (
               auditEntries.map((entry) => (
@@ -185,8 +185,8 @@ export default async function AdminAuditPage() {
       )}
 
       <p className="text-xs text-muted-foreground">
-        Detaljerad handelslogg (login, logout, losenordsandring m.m.) finns
-        tillganglig via Supabase Dashboard under Authentication &gt; Logs.
+        Detaljerad händelselogg (login, logout, lösenordsändring m.m.) finns
+        tillgänglig via Supabase Dashboard under Authentication &gt; Logs.
       </p>
     </div>
   );

@@ -116,7 +116,7 @@ export function UserTable({ users }: UserTableProps) {
               <TableHead>Provisionsmodell</TableHead>
               <TableHead>Status</TableHead>
               <TableHead className="w-12">
-                <span className="sr-only">Atgarder</span>
+                <span className="sr-only">Åtgärder</span>
               </TableHead>
             </TableRow>
           </TableHeader>
@@ -127,7 +127,7 @@ export function UserTable({ users }: UserTableProps) {
                   colSpan={6}
                   className="text-center text-muted-foreground py-8"
                 >
-                  Inga anvandare hittades
+                  Inga användare hittades
                 </TableCell>
               </TableRow>
             ) : (
@@ -141,7 +141,7 @@ export function UserTable({ users }: UserTableProps) {
                         user.role === "admin" ? "default" : "secondary"
                       }
                     >
-                      {user.role === "admin" ? "Admin" : "Saljare"}
+                      {user.role === "admin" ? "Admin" : "Säljare"}
                     </Badge>
                   </TableCell>
                   <TableCell>{user.provision_model}%</TableCell>
@@ -175,7 +175,7 @@ export function UserTable({ users }: UserTableProps) {
       <div className="md:hidden space-y-3">
         {users.length === 0 ? (
           <p className="text-center text-muted-foreground py-8">
-            Inga anvandare hittades
+            Inga användare hittades
           </p>
         ) : (
           users.map((user) => (
@@ -198,7 +198,7 @@ export function UserTable({ users }: UserTableProps) {
                 <Badge
                   variant={user.role === "admin" ? "default" : "secondary"}
                 >
-                  {user.role === "admin" ? "Admin" : "Saljare"}
+                  {user.role === "admin" ? "Admin" : "Säljare"}
                 </Badge>
                 <Badge
                   variant={user.is_active ? "outline" : "destructive"}
@@ -228,14 +228,14 @@ export function UserTable({ users }: UserTableProps) {
       >
         <DialogContent>
           <DialogHeader>
-            <DialogTitle>Aterstall losenord</DialogTitle>
+            <DialogTitle>Återställ lösenord</DialogTitle>
             <DialogDescription>
-              Ange ett nytt losenord for {resetDialog.user?.namn}.
+              Ange ett nytt lösenord för {resetDialog.user?.namn}.
             </DialogDescription>
           </DialogHeader>
           <div className="space-y-4 py-2">
             <div className="space-y-2">
-              <Label htmlFor="new-password">Nytt losenord</Label>
+              <Label htmlFor="new-password">Nytt lösenord</Label>
               <Input
                 id="new-password"
                 type="password"
@@ -254,7 +254,7 @@ export function UserTable({ users }: UserTableProps) {
               )}
               {resetSuccess && (
                 <p className="text-sm text-green-600 dark:text-green-400">
-                  Losenordet har aterstallts!
+                  Lösenordet har återställts!
                 </p>
               )}
             </div>
@@ -270,7 +270,7 @@ export function UserTable({ users }: UserTableProps) {
               {isPending ? (
                 <Loader2 className="mr-2 h-4 w-4 animate-spin" />
               ) : null}
-              Aterstall
+              Återställ
             </Button>
           </DialogFooter>
         </DialogContent>
@@ -287,13 +287,13 @@ export function UserTable({ users }: UserTableProps) {
           <DialogHeader>
             <DialogTitle>
               {toggleDialog.user?.is_active
-                ? "Inaktivera anvandare"
-                : "Aktivera anvandare"}
+                ? "Inaktivera användare"
+                : "Aktivera användare"}
             </DialogTitle>
             <DialogDescription>
               {toggleDialog.user?.is_active
-                ? `Ar du saker pa att du vill inaktivera ${toggleDialog.user?.namn}? Anvandaren kommer inte kunna logga in.`
-                : `Ar du saker pa att du vill aktivera ${toggleDialog.user?.namn}? Anvandaren kommer kunna logga in igen.`}
+                ? `Är du säker på att du vill inaktivera ${toggleDialog.user?.namn}? Användaren kommer inte kunna logga in.`
+                : `Är du säker på att du vill aktivera ${toggleDialog.user?.namn}? Användaren kommer kunna logga in igen.`}
             </DialogDescription>
           </DialogHeader>
           {toggleError && (
@@ -343,13 +343,13 @@ function UserActionsMenu({
       <DropdownMenuTrigger asChild>
         <Button variant="ghost" size="icon" className="h-8 w-8">
           <MoreHorizontal className="h-4 w-4" />
-          <span className="sr-only">Atgarder</span>
+          <span className="sr-only">Åtgärder</span>
         </Button>
       </DropdownMenuTrigger>
       <DropdownMenuContent align="end">
         <DropdownMenuItem onClick={() => onReset(user)}>
           <KeyRound className="h-4 w-4" />
-          Aterstall losenord
+          Återställ lösenord
         </DropdownMenuItem>
         <DropdownMenuItem onClick={() => onToggle(user)}>
           {user.is_active ? (

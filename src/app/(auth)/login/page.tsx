@@ -19,12 +19,12 @@ import { login } from "./actions";
 const loginSchema = z.object({
   email: z
     .string()
-    .min(1, "E-postadress kravs")
+    .min(1, "E-postadress krävs")
     .email("Ogiltigt e-postformat"),
   password: z
     .string()
-    .min(1, "Losenord kravs")
-    .min(6, "Losenord maste vara minst 6 tecken"),
+    .min(1, "Lösenord krävs")
+    .min(6, "Lösenord måste vara minst 6 tecken"),
 });
 
 type LoginFormValues = z.infer<typeof loginSchema>;
@@ -88,7 +88,7 @@ export default function LoginPage() {
             </div>
 
             <div className="space-y-2">
-              <Label htmlFor="password">Losenord</Label>
+              <Label htmlFor="password">Lösenord</Label>
               <Input
                 id="password"
                 type="password"

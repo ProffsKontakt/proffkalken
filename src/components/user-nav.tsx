@@ -34,7 +34,7 @@ function getInitials(name: string): string {
 
 export function UserNav({ user }: UserNavProps) {
   const { isMobile } = useSidebar()
-  const displayRole = user.role === "admin" ? "Admin" : "Saljare"
+  const displayRole = user.role === "admin" ? "Admin" : "Säljare"
 
   return (
     <SidebarMenu>

@@ -28,14 +28,14 @@ import {
 } from "@/components/ui/select";
 
 const formSchema = z.object({
-  namn: z.string().min(2, "Namn maste vara minst 2 tecken"),
+  namn: z.string().min(2, "Namn måste vara minst 2 tecken"),
   email: z.string().email("Ogiltig e-postadress"),
-  password: z.string().min(8, "Losenord maste vara minst 8 tecken"),
+  password: z.string().min(8, "Lösenord måste vara minst 8 tecken"),
   role: z.enum(["admin", "saljare"], {
-    message: "Valj en roll",
+    message: "Välj en roll",
   }),
   provision_model: z.enum(["100", "50"], {
-    message: "Valj en provisionsmodell",
+    message: "Välj en provisionsmodell",
   }),
 });
 
@@ -98,14 +98,14 @@ export function CreateUserDialog() {
       <DialogTrigger asChild>
         <Button>
           <Plus className="mr-2 h-4 w-4" />
-          Lagg till anvandare
+          Lägg till användare
         </Button>
       </DialogTrigger>
       <DialogContent className="sm:max-w-md">
         <DialogHeader>
-          <DialogTitle>Ny anvandare</DialogTitle>
+          <DialogTitle>Ny användare</DialogTitle>
           <DialogDescription>
-            Skapa en ny anvandare i systemet. Anvandaren kan logga in direkt
+            Skapa en ny användare i systemet. Användaren kan logga in direkt
             efter skapande.
           </DialogDescription>
         </DialogHeader>
@@ -116,7 +116,7 @@ export function CreateUserDialog() {
             <Label htmlFor="namn">Namn</Label>
             <Input
               id="namn"
-              placeholder="For- och efternamn"
+              placeholder="För- och efternamn"
               {...register("namn")}
             />
             {errors.namn && (
@@ -130,7 +130,7 @@ export function CreateUserDialog() {
             <Input
               id="email"
               type="email"
-              placeholder="namn@foretag.se"
+              placeholder="namn@företag.se"
               {...register("email")}
             />
             {errors.email && (
@@ -142,7 +142,7 @@ export function CreateUserDialog() {
 
           {/* Losenord */}
           <div className="space-y-2">
-            <Label htmlFor="password">Losenord</Label>
+            <Label htmlFor="password">Lösenord</Label>
             <Input
               id="password"
               type="password"
@@ -166,11 +166,11 @@ export function CreateUserDialog() {
               }
             >
               <SelectTrigger>
-                <SelectValue placeholder="Valj roll" />
+                <SelectValue placeholder="Välj roll" />
               </SelectTrigger>
               <SelectContent>
                 <SelectItem value="admin">Admin</SelectItem>
-                <SelectItem value="saljare">Saljare</SelectItem>
+                <SelectItem value="saljare">Säljare</SelectItem>
               </SelectContent>
             </Select>
             {errors.role && (
@@ -188,11 +188,11 @@ export function CreateUserDialog() {
               }
             >
               <SelectTrigger>
-                <SelectValue placeholder="Valj modell" />
+                <SelectValue placeholder="Välj modell" />
               </SelectTrigger>
               <SelectContent>
                 <SelectItem value="100">
-                  100% -- Full provision pa hela affaren
+                  100% — Full provision på hela affären
                 </SelectItem>
                 <SelectItem value="50">
                   50% -- Delad provision
@@ -200,8 +200,8 @@ export function CreateUserDialog() {
               </SelectContent>
             </Select>
             <p className="text-xs text-muted-foreground">
-              Provisionsmodellen bestammer hur saljprovision beraknas for denna
-              anvandare.
+              Provisionsmodellen bestämmer hur säljprovision beräknas för denna
+              användare.
             </p>
             {errors.provision_model && (
               <p className="text-sm text-destructive">
@@ -227,7 +227,7 @@ export function CreateUserDialog() {
               {isPending ? (
                 <Loader2 className="mr-2 h-4 w-4 animate-spin" />
               ) : null}
-              Skapa anvandare
+              Skapa användare
             </Button>
           </DialogFooter>
         </form>

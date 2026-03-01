@@ -12,12 +12,12 @@ export interface LoginState {
 const loginSchema = z.object({
   email: z
     .string()
-    .min(1, "E-postadress kravs")
+    .min(1, "E-postadress krävs")
     .email("Ogiltigt e-postformat"),
   password: z
     .string()
-    .min(1, "Losenord kravs")
-    .min(6, "Losenord maste vara minst 6 tecken"),
+    .min(1, "Lösenord krävs")
+    .min(6, "Lösenord måste vara minst 6 tecken"),
 });
 
 export async function login(
@@ -42,7 +42,7 @@ export async function login(
   });
 
   if (error || !data.user) {
-    return { error: "Fel e-postadress eller losenord" };
+    return { error: "Fel e-postadress eller lösenord" };
   }
 
   // Check if user account is active
@@ -54,7 +54,7 @@ export async function login(
 
   if (profile && !profile.is_active) {
     await supabase.auth.signOut();
-    return { error: "Ditt konto ar inaktiverat. Kontakta din administrator." };
+    return { error: "Ditt konto är inaktiverat. Kontakta din administratör." };
   }
 
   revalidatePath("/", "layout");

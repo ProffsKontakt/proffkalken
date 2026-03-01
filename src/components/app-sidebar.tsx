@@ -41,7 +41,7 @@ interface NavGroup {
 
 const adminNavGroups: NavGroup[] = [
   {
-    label: "Oversikt",
+    label: "Översikt",
     items: [
       { title: "Dashboard", href: "/", icon: LayoutDashboard },
     ],
@@ -49,10 +49,10 @@ const adminNavGroups: NavGroup[] = [
   {
     label: "Administration",
     items: [
-      { title: "Anvandare", href: "/admin/users", icon: Users },
+      { title: "Användare", href: "/admin/users", icon: Users },
       { title: "Produkter", href: "/admin/products", icon: Package },
-      { title: "Installatorer", href: "/admin/installers", icon: Wrench },
-      { title: "Prissattning", href: "/admin/pricing", icon: Banknote },
+      { title: "Installatörer", href: "/admin/installers", icon: Wrench },
+      { title: "Prissättning", href: "/admin/pricing", icon: Banknote },
       { title: "Inloggningslogg", href: "/admin/audit", icon: ClipboardList },
     ],
   },
@@ -66,7 +66,7 @@ const adminNavGroups: NavGroup[] = [
 
 const salespersonNavGroups: NavGroup[] = [
   {
-    label: "Oversikt",
+    label: "Översikt",
     items: [
       { title: "Dashboard", href: "/", icon: LayoutDashboard },
     ],

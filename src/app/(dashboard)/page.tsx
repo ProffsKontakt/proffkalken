@@ -41,11 +41,11 @@ export default async function DashboardPage() {
       <Card>
         <CardHeader>
           <CardTitle className="text-2xl">
-            Valkommen, {profile?.namn ?? "Anvandare"}!
+            Välkommen, {profile?.namn ?? "Användare"}!
           </CardTitle>
           <CardDescription>
             {isAdminUser
-              ? "Du har tillgang till alla administrativa funktioner."
+              ? "Du har tillgång till alla administrativa funktioner."
               : "Du kan skapa och hantera offerter."}
           </CardDescription>
         </CardHeader>

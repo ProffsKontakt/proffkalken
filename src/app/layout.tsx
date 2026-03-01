@@ -17,7 +17,7 @@ const geistMono = Geist_Mono({
 export const metadata: Metadata = {
   title: "Solcellskalkylator - ProffsKontakt",
   description:
-    "Intern kalkylator for solcells- och batteriofferter. Skapa offerter med automatiskt gront avdrag och provisionsberakning.",
+    "Intern kalkylator för solcells- och batteriofferter. Skapa offerter med automatiskt grönt avdrag och provisionsberäkning.",
 };
 
 export default function RootLayout({

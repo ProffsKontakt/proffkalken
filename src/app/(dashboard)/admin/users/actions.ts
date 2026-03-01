@@ -14,19 +14,19 @@ import type { Profile } from "@/lib/types/roles";
 // ---------------------------------------------------------------------------
 
 const createUserSchema = z.object({
-  namn: z.string().min(2, "Namn maste vara minst 2 tecken"),
+  namn: z.string().min(2, "Namn måste vara minst 2 tecken"),
   email: z.string().email("Ogiltig e-postadress"),
-  password: z.string().min(8, "Losenord maste vara minst 8 tecken"),
+  password: z.string().min(8, "Lösenord måste vara minst 8 tecken"),
   role: z.enum(["admin", "saljare"], {
-    message: "Roll maste vara Admin eller Saljare",
+    message: "Roll måste vara Admin eller Säljare",
   }),
   provision_model: z.enum(["100", "50"], {
-    message: "Provisionsmodell maste vara 100% eller 50%",
+    message: "Provisionsmodell måste vara 100% eller 50%",
   }),
 });
 
 const resetPasswordSchema = z.object({
-  password: z.string().min(8, "Losenord maste vara minst 8 tecken"),
+  password: z.string().min(8, "Lösenord måste vara minst 8 tecken"),
 });
 
 // ---------------------------------------------------------------------------
@@ -106,7 +106,7 @@ export async function createUser(
   if (error) {
     // Map common Supabase errors to Swedish messages
     if (error.message.includes("already been registered")) {
-      return { error: "En anvandare med denna e-postadress finns redan" };
+      return { error: "En användare med denna e-postadress finns redan" };
     }
     return { error: error.message };
   }
