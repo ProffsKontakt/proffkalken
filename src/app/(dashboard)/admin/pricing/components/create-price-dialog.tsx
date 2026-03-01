@@ -92,10 +92,10 @@ export function CreatePriceDialog({
           <div className="space-y-2">
             <Label>Produkt</Label>
             <Select value={productId} onValueChange={setProductId}>
-              <SelectTrigger>
+              <SelectTrigger className="w-full">
                 <SelectValue placeholder="Välj produkt" />
               </SelectTrigger>
-              <SelectContent container={dialogRef.current}>
+              <SelectContent position="popper" className="max-h-60" container={dialogRef.current}>
                 {products.map((p) => (
                   <SelectItem key={p.id} value={p.id}>
                     {p.name}
@@ -108,10 +108,10 @@ export function CreatePriceDialog({
           <div className="space-y-2">
             <Label>Installatör</Label>
             <Select value={installerId} onValueChange={setInstallerId}>
-              <SelectTrigger>
+              <SelectTrigger className="w-full">
                 <SelectValue placeholder="Välj installatör" />
               </SelectTrigger>
-              <SelectContent container={dialogRef.current}>
+              <SelectContent position="popper" className="max-h-60" container={dialogRef.current}>
                 {installers.map((i) => (
                   <SelectItem key={i.id} value={i.id}>
                     {i.name}

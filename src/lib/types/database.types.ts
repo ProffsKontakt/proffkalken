@@ -11,6 +11,7 @@ export type QuoteStatus = "draft" | "sent" | "accepted" | "rejected";
 export type CustomerType = "privatperson" | "foretag";
 export type UserRole = "admin" | "saljare";
 export type ProvisionModel = "100" | "50";
+export type OfferMode = "legacy" | "tiered";
 
 export interface Database {
   public: {
@@ -241,6 +242,17 @@ export interface Database {
           total_after_deduction: number;
           status: QuoteStatus;
           pipedrive_deal_id: string | null;
+          panel_tier_id: string | null;
+          battery_option_id: string | null;
+          tilt_degrees: number | null;
+          has_papptak: boolean | null;
+          has_raspont: boolean | null;
+          has_horizontal: boolean | null;
+          has_scaffolding: boolean | null;
+          cost_price: number | null;
+          pk_markup: number | null;
+          commission_amount: number | null;
+          offer_mode: OfferMode | null;
           created_at: string;
           updated_at: string;
         };
@@ -259,6 +271,17 @@ export interface Database {
           total_after_deduction?: number;
           status?: QuoteStatus;
           pipedrive_deal_id?: string | null;
+          panel_tier_id?: string | null;
+          battery_option_id?: string | null;
+          tilt_degrees?: number | null;
+          has_papptak?: boolean | null;
+          has_raspont?: boolean | null;
+          has_horizontal?: boolean | null;
+          has_scaffolding?: boolean | null;
+          cost_price?: number | null;
+          pk_markup?: number | null;
+          commission_amount?: number | null;
+          offer_mode?: OfferMode | null;
           created_at?: string;
           updated_at?: string;
         };
@@ -277,6 +300,17 @@ export interface Database {
           total_after_deduction?: number;
           status?: QuoteStatus;
           pipedrive_deal_id?: string | null;
+          panel_tier_id?: string | null;
+          battery_option_id?: string | null;
+          tilt_degrees?: number | null;
+          has_papptak?: boolean | null;
+          has_raspont?: boolean | null;
+          has_horizontal?: boolean | null;
+          has_scaffolding?: boolean | null;
+          cost_price?: number | null;
+          pk_markup?: number | null;
+          commission_amount?: number | null;
+          offer_mode?: OfferMode | null;
           created_at?: string;
           updated_at?: string;
         };
@@ -359,6 +393,303 @@ export interface Database {
           },
         ];
       };
+      installer_panel_tiers: {
+        Row: {
+          id: string;
+          installer_id: string;
+          label: string;
+          min_panels: number;
+          max_panels: number;
+          base_price: number;
+          extra_panel_price: number;
+          is_active: boolean;
+          created_at: string;
+          updated_at: string;
+        };
+        Insert: {
+          id?: string;
+          installer_id: string;
+          label: string;
+          min_panels: number;
+          max_panels: number;
+          base_price?: number;
+          extra_panel_price?: number;
+          is_active?: boolean;
+          created_at?: string;
+          updated_at?: string;
+        };
+        Update: {
+          id?: string;
+          installer_id?: string;
+          label?: string;
+          min_panels?: number;
+          max_panels?: number;
+          base_price?: number;
+          extra_panel_price?: number;
+          is_active?: boolean;
+          created_at?: string;
+          updated_at?: string;
+        };
+        Relationships: [
+          {
+            foreignKeyName: "installer_panel_tiers_installer_id_fkey";
+            columns: ["installer_id"];
+            isOneToOne: false;
+            referencedRelation: "installers";
+            referencedColumns: ["id"];
+          },
+        ];
+      };
+      installer_panel_addons: {
+        Row: {
+          id: string;
+          installer_id: string;
+          name: string;
+          price_per_panel: number;
+          flat_price: number;
+          is_per_panel: boolean;
+          is_active: boolean;
+          created_at: string;
+          updated_at: string;
+        };
+        Insert: {
+          id?: string;
+          installer_id: string;
+          name: string;
+          price_per_panel?: number;
+          flat_price?: number;
+          is_per_panel?: boolean;
+          is_active?: boolean;
+          created_at?: string;
+          updated_at?: string;
+        };
+        Update: {
+          id?: string;
+          installer_id?: string;
+          name?: string;
+          price_per_panel?: number;
+          flat_price?: number;
+          is_per_panel?: boolean;
+          is_active?: boolean;
+          created_at?: string;
+          updated_at?: string;
+        };
+        Relationships: [
+          {
+            foreignKeyName: "installer_panel_addons_installer_id_fkey";
+            columns: ["installer_id"];
+            isOneToOne: false;
+            referencedRelation: "installers";
+            referencedColumns: ["id"];
+          },
+        ];
+      };
+      installer_battery_options: {
+        Row: {
+          id: string;
+          installer_id: string;
+          name: string;
+          description: string | null;
+          base_price: number;
+          is_active: boolean;
+          created_at: string;
+          updated_at: string;
+        };
+        Insert: {
+          id?: string;
+          installer_id: string;
+          name: string;
+          description?: string | null;
+          base_price?: number;
+          is_active?: boolean;
+          created_at?: string;
+          updated_at?: string;
+        };
+        Update: {
+          id?: string;
+          installer_id?: string;
+          name?: string;
+          description?: string | null;
+          base_price?: number;
+          is_active?: boolean;
+          created_at?: string;
+          updated_at?: string;
+        };
+        Relationships: [
+          {
+            foreignKeyName: "installer_battery_options_installer_id_fkey";
+            columns: ["installer_id"];
+            isOneToOne: false;
+            referencedRelation: "installers";
+            referencedColumns: ["id"];
+          },
+        ];
+      };
+      installer_extra_battery_modules: {
+        Row: {
+          id: string;
+          installer_id: string;
+          name: string;
+          price: number;
+          is_active: boolean;
+          created_at: string;
+          updated_at: string;
+        };
+        Insert: {
+          id?: string;
+          installer_id: string;
+          name: string;
+          price?: number;
+          is_active?: boolean;
+          created_at?: string;
+          updated_at?: string;
+        };
+        Update: {
+          id?: string;
+          installer_id?: string;
+          name?: string;
+          price?: number;
+          is_active?: boolean;
+          created_at?: string;
+          updated_at?: string;
+        };
+        Relationships: [
+          {
+            foreignKeyName: "installer_extra_battery_modules_installer_id_fkey";
+            columns: ["installer_id"];
+            isOneToOne: false;
+            referencedRelation: "installers";
+            referencedColumns: ["id"];
+          },
+        ];
+      };
+      installer_fixed_costs: {
+        Row: {
+          id: string;
+          installer_id: string;
+          name: string;
+          price: number;
+          included_by_default: boolean;
+          is_active: boolean;
+          created_at: string;
+          updated_at: string;
+        };
+        Insert: {
+          id?: string;
+          installer_id: string;
+          name: string;
+          price?: number;
+          included_by_default?: boolean;
+          is_active?: boolean;
+          created_at?: string;
+          updated_at?: string;
+        };
+        Update: {
+          id?: string;
+          installer_id?: string;
+          name?: string;
+          price?: number;
+          included_by_default?: boolean;
+          is_active?: boolean;
+          created_at?: string;
+          updated_at?: string;
+        };
+        Relationships: [
+          {
+            foreignKeyName: "installer_fixed_costs_installer_id_fkey";
+            columns: ["installer_id"];
+            isOneToOne: false;
+            referencedRelation: "installers";
+            referencedColumns: ["id"];
+          },
+        ];
+      };
+      commission_rules: {
+        Row: {
+          id: string;
+          installer_id: string;
+          provision_percent: number;
+          min_quote_value: number;
+          is_active: boolean;
+          created_at: string;
+          updated_at: string;
+        };
+        Insert: {
+          id?: string;
+          installer_id: string;
+          provision_percent?: number;
+          min_quote_value?: number;
+          is_active?: boolean;
+          created_at?: string;
+          updated_at?: string;
+        };
+        Update: {
+          id?: string;
+          installer_id?: string;
+          provision_percent?: number;
+          min_quote_value?: number;
+          is_active?: boolean;
+          created_at?: string;
+          updated_at?: string;
+        };
+        Relationships: [
+          {
+            foreignKeyName: "commission_rules_installer_id_fkey";
+            columns: ["installer_id"];
+            isOneToOne: false;
+            referencedRelation: "installers";
+            referencedColumns: ["id"];
+          },
+        ];
+      };
+      quote_extra_modules: {
+        Row: {
+          id: string;
+          quote_id: string;
+          module_id: string;
+          quantity: number;
+          unit_price: number;
+          created_at: string;
+        };
+        Insert: {
+          id?: string;
+          quote_id: string;
+          module_id: string;
+          quantity?: number;
+          unit_price?: number;
+          created_at?: string;
+        };
+        Update: {
+          id?: string;
+          quote_id?: string;
+          module_id?: string;
+          quantity?: number;
+          unit_price?: number;
+          created_at?: string;
+        };
+        Relationships: [];
+      };
+      quote_addons: {
+        Row: {
+          id: string;
+          quote_id: string;
+          addon_id: string;
+          created_at: string;
+        };
+        Insert: {
+          id?: string;
+          quote_id: string;
+          addon_id: string;
+          created_at?: string;
+        };
+        Update: {
+          id?: string;
+          quote_id?: string;
+          addon_id?: string;
+          created_at?: string;
+        };
+        Relationships: [];
+      };
     };
     Views: {
       customer_prices: {
@@ -385,7 +716,20 @@ export interface Database {
         ];
       };
     };
-    Functions: Record<string, never>;
+    Functions: {
+      calculate_tiered_quote_price: {
+        Args: {
+          p_installer_id: string;
+          p_num_panels: number;
+          p_addon_ids: string[];
+          p_battery_option_id: string | null;
+          p_extra_module_ids: string[];
+          p_customer_type: string;
+          p_num_owners: number;
+        };
+        Returns: unknown;
+      };
+    };
     Enums: {
       product_type: ProductType;
     };

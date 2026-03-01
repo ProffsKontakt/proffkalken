@@ -80,10 +80,10 @@ export function CreateProductDialog() {
           <div className="space-y-2">
             <Label>Typ</Label>
             <Select value={type} onValueChange={setType}>
-              <SelectTrigger>
+              <SelectTrigger className="w-full">
                 <SelectValue placeholder="Välj typ" />
               </SelectTrigger>
-              <SelectContent container={dialogRef.current}>
+              <SelectContent position="popper" className="max-h-60" container={dialogRef.current}>
                 <SelectItem value="solpanel">Solpanel</SelectItem>
                 <SelectItem value="batteri">Batteri</SelectItem>
                 <SelectItem value="vaxelriktare">Växelriktare</SelectItem>

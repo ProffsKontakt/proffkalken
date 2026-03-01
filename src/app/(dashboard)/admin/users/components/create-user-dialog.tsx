@@ -166,10 +166,10 @@ export function CreateUserDialog() {
                 setValue("role", val as "admin" | "saljare")
               }
             >
-              <SelectTrigger>
+              <SelectTrigger className="w-full">
                 <SelectValue placeholder="Välj roll" />
               </SelectTrigger>
-              <SelectContent container={dialogRef.current}>
+              <SelectContent position="popper" container={dialogRef.current}>
                 <SelectItem value="admin">Admin</SelectItem>
                 <SelectItem value="saljare">Säljare</SelectItem>
               </SelectContent>
@@ -188,10 +188,10 @@ export function CreateUserDialog() {
                 setValue("provision_model", val as "100" | "50")
               }
             >
-              <SelectTrigger>
+              <SelectTrigger className="w-full">
                 <SelectValue placeholder="Välj modell" />
               </SelectTrigger>
-              <SelectContent container={dialogRef.current}>
+              <SelectContent position="popper" container={dialogRef.current}>
                 <SelectItem value="100">
                   100% — Full provision på hela affären
                 </SelectItem>

@@ -13,6 +13,8 @@ import {
   FileText,
   Sun,
   ClipboardList,
+  Layers,
+  FilePlus,
 } from "lucide-react"
 import type { Profile } from "@/lib/types/roles"
 import {
@@ -54,12 +56,14 @@ const adminNavGroups: NavGroup[] = [
       { title: "Produkter", href: "/admin/products", icon: Package },
       { title: "Installatörer", href: "/admin/installers", icon: Wrench },
       { title: "Prissättning", href: "/admin/pricing", icon: Banknote },
+      { title: "Prisintervall", href: "/admin/tiered-pricing", icon: Layers },
       { title: "Inloggningslogg", href: "/admin/audit", icon: ClipboardList },
     ],
   },
   {
     label: "Verktyg",
     items: [
+      { title: "Ny offert", href: "/offer/ny", icon: FilePlus },
       { title: "Kalkylator", href: "/calculator", icon: Calculator },
     ],
   },
@@ -75,6 +79,7 @@ const salespersonNavGroups: NavGroup[] = [
   {
     label: "Verktyg",
     items: [
+      { title: "Ny offert", href: "/offer/ny", icon: FilePlus },
       { title: "Kalkylator", href: "/calculator", icon: Calculator },
       { title: "Mina offerter", href: "/quotes", icon: FileText },
     ],
