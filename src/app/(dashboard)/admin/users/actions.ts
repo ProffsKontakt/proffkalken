@@ -4,7 +4,7 @@ import { revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
 import { z } from "zod";
 
-import { createClient } from "@/lib/supabase/server";
+import { createClient, getAuthUser } from "@/lib/supabase/server";
 import { createAdminClient } from "@/lib/supabase/admin";
 import { getUserRole } from "@/lib/types/roles";
 import type { Profile } from "@/lib/types/roles";
@@ -34,30 +34,11 @@ const resetPasswordSchema = z.object({
 // ---------------------------------------------------------------------------
 
 async function requireAdmin() {
-  const supabase = await createClient();
-  const {
-    data: { user },
-  } = await supabase.auth.getUser();
-
+  const user = await getAuthUser();
   if (!user) redirect("/login");
-
-  const role = getUserRole(user);
-  if (role !== "admin") redirect("/");
-
-  return { supabase, user };
-}
-
-/** Fast variant for read-only queries during page render (middleware already verified auth). */
-async function requireAdminFast() {
+  if (getUserRole(user) !== "admin") redirect("/");
   const supabase = await createClient();
-  const {
-    data: { session },
-  } = await supabase.auth.getSession();
-
-  if (!session) redirect("/login");
-  if (getUserRole(session.user) !== "admin") redirect("/");
-
-  return { supabase, user: session.user };
+  return { supabase, user };
 }
 
 // ---------------------------------------------------------------------------
@@ -65,7 +46,7 @@ async function requireAdminFast() {
 // ---------------------------------------------------------------------------
 
 export async function getUsers(): Promise<Profile[]> {
-  const { supabase } = await requireAdminFast();
+  const { supabase } = await requireAdmin();
 
   const { data, error } = await supabase
     .from("profiles")

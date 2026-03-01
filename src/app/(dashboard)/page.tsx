@@ -1,4 +1,4 @@
-import { createClient } from "@/lib/supabase/server";
+import { createClient, getAuthUser } from "@/lib/supabase/server";
 import { getUserRole } from "@/lib/types/roles";
 import {
   Card,
@@ -9,13 +9,8 @@ import {
 } from "@/components/ui/card";
 
 export default async function DashboardPage() {
+  const user = (await getAuthUser())!;
   const supabase = await createClient();
-
-  // getUser is already verified by middleware + layout — use getSession for speed
-  const {
-    data: { session },
-  } = await supabase.auth.getSession();
-  const user = session!.user;
 
   const { data: profile } = await supabase
     .from("profiles")

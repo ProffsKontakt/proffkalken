@@ -4,7 +4,7 @@ import { revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
 import { z } from "zod";
 
-import { createClient } from "@/lib/supabase/server";
+import { createClient, getAuthUser } from "@/lib/supabase/server";
 import { getUserRole } from "@/lib/types/roles";
 
 // ---------------------------------------------------------------------------
@@ -45,15 +45,10 @@ export interface GreenTechRule {
 // ---------------------------------------------------------------------------
 
 export async function getCalculatorData() {
+  const user = await getAuthUser();
+  if (!user) redirect("/login");
+
   const supabase = await createClient();
-  // Auth already verified by middleware — use fast getSession
-  const {
-    data: { session },
-  } = await supabase.auth.getSession();
-
-  if (!session) redirect("/login");
-
-  const user = session.user;
   const role = getUserRole(user);
 
   const [installersRes, roofTypesRes, greenRulesRes] = await Promise.all([
@@ -82,13 +77,10 @@ export async function getCalculatorData() {
 export async function getProductsForInstaller(
   installerId: string
 ): Promise<CalculatorProduct[]> {
-  const supabase = await createClient();
-  const {
-    data: { user },
-  } = await supabase.auth.getUser();
-
+  const user = await getAuthUser();
   if (!user) return [];
 
+  const supabase = await createClient();
   const role = getUserRole(user);
 
   if (role === "admin") {
@@ -176,11 +168,7 @@ export type SaveQuoteInput = z.infer<typeof saveQuoteSchema>;
 export async function saveQuote(
   input: SaveQuoteInput
 ): Promise<{ success?: boolean; quoteId?: string; error?: string }> {
-  const supabase = await createClient();
-  const {
-    data: { user },
-  } = await supabase.auth.getUser();
-
+  const user = await getAuthUser();
   if (!user) redirect("/login");
 
   const validation = saveQuoteSchema.safeParse(input);
@@ -188,6 +176,7 @@ export async function saveQuote(
     return { error: validation.error.issues[0].message };
   }
 
+  const supabase = await createClient();
   const d = validation.data;
   const role = getUserRole(user);
 

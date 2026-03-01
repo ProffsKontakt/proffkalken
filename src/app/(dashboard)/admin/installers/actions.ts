@@ -4,7 +4,7 @@ import { revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
 import { z } from "zod";
 
-import { createClient } from "@/lib/supabase/server";
+import { createClient, getAuthUser } from "@/lib/supabase/server";
 import { getUserRole } from "@/lib/types/roles";
 
 // ---------------------------------------------------------------------------
@@ -23,28 +23,11 @@ const installerSchema = z.object({
 // ---------------------------------------------------------------------------
 
 async function requireAdmin() {
-  const supabase = await createClient();
-  const {
-    data: { user },
-  } = await supabase.auth.getUser();
-
+  const user = await getAuthUser();
   if (!user) redirect("/login");
   if (getUserRole(user) !== "admin") redirect("/");
-
-  return { supabase, user };
-}
-
-/** Fast variant for read-only queries during page render (middleware already verified auth). */
-async function requireAdminFast() {
   const supabase = await createClient();
-  const {
-    data: { session },
-  } = await supabase.auth.getSession();
-
-  if (!session) redirect("/login");
-  if (getUserRole(session.user) !== "admin") redirect("/");
-
-  return { supabase, user: session.user };
+  return { supabase, user };
 }
 
 // ---------------------------------------------------------------------------
@@ -52,7 +35,7 @@ async function requireAdminFast() {
 // ---------------------------------------------------------------------------
 
 export async function getInstallers() {
-  const { supabase } = await requireAdminFast();
+  const { supabase } = await requireAdmin();
 
   const { data, error } = await supabase
     .from("installers")

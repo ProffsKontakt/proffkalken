@@ -1,3 +1,4 @@
+import { cache } from "react";
 import { createServerClient } from "@supabase/ssr";
 import { cookies } from "next/headers";
 import type { Database } from "@/lib/types/database.types";
@@ -26,3 +27,16 @@ export async function createClient() {
     }
   );
 }
+
+/**
+ * Request-scoped cached getUser(). React's cache() deduplicates across
+ * the entire server render so layout, page, and actions share ONE
+ * Supabase auth round-trip instead of 2-3 separate ones.
+ */
+export const getAuthUser = cache(async () => {
+  const supabase = await createClient();
+  const {
+    data: { user },
+  } = await supabase.auth.getUser();
+  return user;
+});
