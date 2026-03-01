@@ -1,4 +1,3 @@
-import { redirect } from "next/navigation";
 import { createClient } from "@/lib/supabase/server";
 import { getUserRole } from "@/lib/types/roles";
 import {
@@ -12,13 +11,11 @@ import {
 export default async function DashboardPage() {
   const supabase = await createClient();
 
+  // getUser is already verified by middleware + layout — use getSession for speed
   const {
-    data: { user },
-  } = await supabase.auth.getUser();
-
-  if (!user) {
-    redirect("/login");
-  }
+    data: { session },
+  } = await supabase.auth.getSession();
+  const user = session!.user;
 
   const { data: profile } = await supabase
     .from("profiles")

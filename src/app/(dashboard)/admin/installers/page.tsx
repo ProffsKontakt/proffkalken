@@ -1,19 +1,9 @@
-import { redirect } from "next/navigation";
-import { createClient } from "@/lib/supabase/server";
-import { getUserRole } from "@/lib/types/roles";
 import { getInstallers } from "./actions";
 import { InstallerTable } from "./components/installer-table";
 import { CreateInstallerDialog } from "./components/create-installer-dialog";
 
 export default async function AdminInstallersPage() {
-  const supabase = await createClient();
-  const {
-    data: { user },
-  } = await supabase.auth.getUser();
-
-  if (!user) redirect("/login");
-  if (getUserRole(user) !== "admin") redirect("/");
-
+  // Auth + admin role verified by middleware and layout
   const installers = await getInstallers();
 
   return (

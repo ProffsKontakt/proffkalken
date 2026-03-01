@@ -34,12 +34,25 @@ async function requireAdmin() {
   return { supabase, user };
 }
 
+/** Fast variant for read-only queries during page render (middleware already verified auth). */
+async function requireAdminFast() {
+  const supabase = await createClient();
+  const {
+    data: { session },
+  } = await supabase.auth.getSession();
+
+  if (!session) redirect("/login");
+  if (getUserRole(session.user) !== "admin") redirect("/");
+
+  return { supabase, user: session.user };
+}
+
 // ---------------------------------------------------------------------------
 // Queries
 // ---------------------------------------------------------------------------
 
 export async function getInstallers() {
-  const { supabase } = await requireAdmin();
+  const { supabase } = await requireAdminFast();
 
   const { data, error } = await supabase
     .from("installers")

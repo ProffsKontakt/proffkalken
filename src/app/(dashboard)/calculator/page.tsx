@@ -1,16 +1,8 @@
-import { redirect } from "next/navigation";
-import { createClient } from "@/lib/supabase/server";
 import { getCalculatorData } from "./actions";
 import { QuoteCalculator } from "./components/quote-calculator";
 
 export default async function CalculatorPage() {
-  const supabase = await createClient();
-  const {
-    data: { user },
-  } = await supabase.auth.getUser();
-
-  if (!user) redirect("/login");
-
+  // Auth verified by middleware and layout
   const { userId, role, installers, roofTypes, greenTechRules } =
     await getCalculatorData();
 

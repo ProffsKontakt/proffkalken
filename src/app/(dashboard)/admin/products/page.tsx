@@ -1,19 +1,9 @@
-import { redirect } from "next/navigation";
-import { createClient } from "@/lib/supabase/server";
-import { getUserRole } from "@/lib/types/roles";
-import { getProducts, createProduct, toggleProductActive } from "./actions";
+import { getProducts } from "./actions";
 import { ProductTable } from "./components/product-table";
 import { CreateProductDialog } from "./components/create-product-dialog";
 
 export default async function AdminProductsPage() {
-  const supabase = await createClient();
-  const {
-    data: { user },
-  } = await supabase.auth.getUser();
-
-  if (!user) redirect("/login");
-  if (getUserRole(user) !== "admin") redirect("/");
-
+  // Auth + admin role verified by middleware and layout
   const products = await getProducts();
 
   return (

@@ -1,19 +1,9 @@
-import { redirect } from "next/navigation";
-import { createClient } from "@/lib/supabase/server";
-import { getUserRole } from "@/lib/types/roles";
 import { getPrices, getProductsAndInstallers } from "./actions";
 import { PricingTable } from "./components/pricing-table";
 import { CreatePriceDialog } from "./components/create-price-dialog";
 
 export default async function AdminPricingPage() {
-  const supabase = await createClient();
-  const {
-    data: { user },
-  } = await supabase.auth.getUser();
-
-  if (!user) redirect("/login");
-  if (getUserRole(user) !== "admin") redirect("/");
-
+  // Auth + admin role verified by middleware and layout
   const [prices, { products, installers }] = await Promise.all([
     getPrices(),
     getProductsAndInstallers(),

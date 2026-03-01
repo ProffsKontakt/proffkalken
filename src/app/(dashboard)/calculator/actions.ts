@@ -46,12 +46,14 @@ export interface GreenTechRule {
 
 export async function getCalculatorData() {
   const supabase = await createClient();
+  // Auth already verified by middleware — use fast getSession
   const {
-    data: { user },
-  } = await supabase.auth.getUser();
+    data: { session },
+  } = await supabase.auth.getSession();
 
-  if (!user) redirect("/login");
+  if (!session) redirect("/login");
 
+  const user = session.user;
   const role = getUserRole(user);
 
   const [installersRes, roofTypesRes, greenRulesRes] = await Promise.all([

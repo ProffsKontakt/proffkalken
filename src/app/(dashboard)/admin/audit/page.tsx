@@ -1,7 +1,5 @@
-import { redirect } from "next/navigation";
 import { createClient } from "@/lib/supabase/server";
 import { createAdminClient } from "@/lib/supabase/admin";
-import { getUserRole } from "@/lib/types/roles";
 import {
   Table,
   TableBody,
@@ -20,29 +18,18 @@ interface AuditEntry {
 }
 
 export default async function AdminAuditPage() {
+  // Auth + admin role verified by middleware and layout
   const supabase = await createClient();
-  const {
-    data: { user },
-  } = await supabase.auth.getUser();
-
-  if (!user) redirect("/login");
-
-  const role = getUserRole(user);
-  if (role !== "admin") redirect("/");
-
-  // Fetch all users with their last sign-in information.
-  // auth.audit_log_entries is not reliably queryable via the client SDK,
-  // so we use auth.admin.listUsers() which includes last_sign_in_at.
   const adminClient = createAdminClient();
-  const {
-    data: { users: authUsers },
-    error: authError,
-  } = await adminClient.auth.admin.listUsers({ perPage: 100 });
 
-  // Fetch profiles for display names
-  const { data: profiles } = await supabase
-    .from("profiles")
-    .select("id, namn, is_active");
+  // Parallel fetch: auth users + profiles
+  const [authResult, profilesResult] = await Promise.all([
+    adminClient.auth.admin.listUsers({ perPage: 100 }),
+    supabase.from("profiles").select("id, namn, is_active"),
+  ]);
+
+  const { data: { users: authUsers }, error: authError } = authResult;
+  const { data: profiles } = profilesResult;
 
   const profileMap = new Map(
     (profiles ?? []).map((p) => [p.id, { namn: p.namn, is_active: p.is_active }])
